@@ -1,0 +1,33 @@
+import { en, type Messages } from './en.ts';
+import { es } from './es.ts';
+
+export const langs = ['en', 'es'] as const;
+export type Lang = (typeof langs)[number];
+/** A value written once per language. */
+export type Localized<T = string> = Record<Lang, T>;
+
+export const defaultLang: Lang = 'en';
+export const langNames: Localized = { en: 'English', es: 'Español' };
+export const messages: Localized<Messages> = { en, es };
+
+/** Where the visitor's chosen language is remembered in localStorage. */
+export const langStorageKey = 'lang';
+
+export function isLang(value: unknown): value is Lang {
+	return langs.includes(value as Lang);
+}
+
+export function langFromPath(pathname: string): Lang {
+	return pathname.split('/').find(isLang) ?? defaultLang;
+}
+
+/** First supported language among the preferences ("es-AR" counts as "es"), or English. */
+export function pickLang(preferences: readonly string[]): Lang {
+	return preferences.map((p) => p.toLowerCase().split('-')[0]).find(isLang) ?? defaultLang;
+}
+
+export function formatDate(date: string, lang: Lang): string {
+	return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
+		new Date(date)
+	);
+}
