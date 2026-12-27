@@ -21,7 +21,12 @@
 	]);
 </script>
 
-<PageMeta title={post.title} description={post.summary} />
+<PageMeta
+	title={post.title}
+	description={post.summary}
+	preview="blog/{post.slug}"
+	published={post.date}
+/>
 
 <!-- The key starts the contents list again when going from one post to the next. -->
 {#key `${lang}/${post.slug}`}

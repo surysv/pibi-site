@@ -111,6 +111,11 @@ export const getSlides = () =>
 		if (!picture) throw new Error(`src/content/home.ts names a missing photo: ${photo}`);
 		return { photo: picture, color };
 	});
+/** Where its original photo is, from the root of the project. */
+export const getProjectPhotoPath = (slug: string) =>
+	Object.keys(photos)
+		.find((path) => path.startsWith(`/src/content/projects/${slug}/`))
+		?.slice(1);
 export const getMembers = (): Member[] => members;
 export const getMember = (id: string) => members.find((m) => m.id === id);
 

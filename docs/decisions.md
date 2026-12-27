@@ -36,6 +36,8 @@
 | Post pages have the contents list and the facts at the side | Chosen from the same drafts; matches the blog page and helps with long texts |
 | Reading time is calculated at build time, at 200 words per minute (`src/lib/server/content.ts`) | Nothing to fill in by hand |
 | `@sveltejs/enhanced-img` makes the copies of each photo at build time (`vite.config.ts`, `content.ts`, `TintedPhoto.svelte`) | People only add one good photo; made by the Svelte team and supported by mdsvex. Four widths for large photos, two for photos in texts, in AVIF and WebP |
+| The site's address is set only in `vite.config.ts` (`paths.origin`), `https://pibi.dev` for now | Provisional until the domain is bought; shared links, sitemap and robots file all use it |
+| Images for shared links are drawn at build time (`src/lib/server/preview.ts`) with `sharp`, in the look of the site | Nothing to design by hand for each project or post. They use their own copy of the font, so they come out the same on any computer |
 
 ## Open
 
@@ -44,7 +46,7 @@
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - About page: the real sentence and answers
 - Address of the Minecraft server's website
-- Domain: very probably `pibi.dev`, not bought yet
+- Domain: very probably `pibi.dev`, not bought yet; if it changes, edit `paths.origin` in `vite.config.ts`
 - Member photos or avatars
 - Contact method
 - GitHub address for the bottom bar

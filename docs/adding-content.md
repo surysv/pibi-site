@@ -164,6 +164,12 @@ In the text of posts and projects, photos are treated the same way. GIFs are lef
 
 The repository keeps the originals, so avoid files over about 5 MB.
 
+## Images for shared links
+
+When someone shares a page, for example on WhatsApp or Discord, an image with its title appears. The build draws it: projects use their photo and colour, posts use blue, and the other pages use the first home photo with the large phrase. There is nothing to add. Very long titles come out smaller, so short ones look best.
+
+To see one while `npm run dev` is running, open `/previews/en/projects/my-project.jpg` or `/previews/en/blog/my-post.jpg`.
+
 ## Change other texts
 
 `src/lib/i18n/en.ts` and `es.ts` have the same structure. Change both.

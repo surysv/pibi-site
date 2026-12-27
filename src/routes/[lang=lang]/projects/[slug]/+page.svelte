@@ -17,7 +17,11 @@
 	]);
 </script>
 
-<PageMeta title={project.title} description={project.summary} />
+<PageMeta
+	title={project.title}
+	description={project.summary}
+	preview="projects/{project.slug}"
+/>
 
 <!-- The key replays the selection when going from one project to the next. -->
 {#key project.slug}

@@ -45,10 +45,12 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
+			// The address of the site, for shared links and search engines. PROVISIONAL: not bought yet.
+			paths: { origin: 'https://pibi.dev' },
 			// Every page is prerendered into `build/`. The server shows 404.html for unknown URLs.
 			adapter: adapter({ fallback: '404.html' }),
 			// Every other page is found by following links from these.
-			prerender: { entries: ['/', '/en/', '/es/'] }
+			prerender: { entries: ['*', '/en/', '/es/'] }
 		})
 	]
 });

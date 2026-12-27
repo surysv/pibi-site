@@ -21,8 +21,9 @@ Small steps, each leaving a working site. Check in between steps.
   - [ ] Push the code to GitHub (the user will do it soon)
   - [x] Design of the project and post pages (same item as in step 5)
   - [x] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
-  - [ ] Link previews: an image and a title when someone shares a page (needs the domain)
-  - [ ] Search engines: sitemap, and tags that connect the English and Spanish versions of each page (needs the domain)
+  - [x] Link previews: an image and a title when someone shares a page
+  - [x] Search engines: sitemap, and tags that connect the English and Spanish versions of each page
+  - [ ] Buy the domain (very probably `pibi.dev`), and test a shared link once the site is online
   - [ ] Server: HTTPS, compression, caching, security headers, `404.html` sent with status 404, and a repeatable way to deploy
   - [ ] Test in Firefox, Safari and real phones, and with a screen reader; the negative effect is the riskiest part
   - [ ] Real content instead of placeholders (written by the user)
