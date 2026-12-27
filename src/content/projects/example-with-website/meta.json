@@ -2,7 +2,7 @@
 	"date": "2026-12-27",
 	"status": "active",
 	"color": "red",
-	"members": ["member-1", "member-3"],
+	"members": ["pablo", "sury"],
 	"website": "https://example.com",
 	"links": [{ "label": "GitHub", "url": "https://github.com/example" }]
 }

@@ -6,35 +6,34 @@ export const es: Messages = {
 	language: 'Idioma',
 	nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog', about: 'Nosotros' },
 	home: {
-		phrase: ['Construimos lo que', 'queremos que exista.'],
+		phrase: ['Poco sueño', 'y muchas ganas.'],
 		photos: { previous: 'Foto anterior', next: 'Foto siguiente', down: 'Bajar' },
 		contents: 'Contenido',
-		// Textos de ejemplo, por reemplazar.
 		intro: [
 			{
 				id: 'about',
 				title: 'Quiénes somos',
-				lead: 'Un pequeño grupo de amigos de la universidad que construye cosas en equipo.',
-				text: 'Texto de ejemplo: un párrafo corto sobre el grupo.'
+				lead: 'Qué buena pregunta.',
+				text: 'No lo sabemos ni nosotros. PIBI.'
 			},
 			{
 				id: 'mission',
 				title: 'Misión',
-				lead: 'Convertir las ideas de las que hablamos en cosas que la gente pueda usar.',
-				text: 'Texto de ejemplo: un párrafo corto sobre cómo trabajamos.'
+				lead: 'Catalizar la transformación exponencial del ecosistema global mediante soluciones disruptivas, human-centric y AI-ready.',
+				text: 'Es decir, construir cosas que nos gusten.'
 			},
 			{
 				id: 'vision',
 				title: 'Visión',
-				lead: 'Un lugar donde la gente curiosa aprenda construyendo.',
-				text: 'Texto de ejemplo: un párrafo corto sobre hacia dónde queremos ir.'
+				lead: 'Ser el referente mundial en paradigmas que todavía no existen, para clientes que tampoco.',
+				text: 'Es decir, pasar el rato.'
 			}
 		],
 		allProjects: 'Todos los proyectos',
 		latest: 'Últimas entradas',
 		allPosts: 'Todas las entradas'
 	},
-	blogIntro: 'Lo que aprendemos construyendo.',
+	blogIntro: 'Posts esporádicos sobre lo que vamos aprendiendo.',
 	months: 'Meses',
 	projectsIntro: 'Cosas que hemos construido y cosas que seguimos construyendo.',
 	project: {
@@ -68,7 +67,7 @@ export const es: Messages = {
 		notes: { blog: 'Lee lo que aprendemos construyendo.', contact: 'Mira cómo contactarnos.' },
 		questionsTitle: 'Preguntas',
 		contact: 'Contacto',
-		// Respuestas de ejemplo, por reemplazar. No cambies el id "contact": otras páginas lo enlazan.
+		// No cambies el id "contact": otras páginas lo enlazan.
 		questions: [
 			{
 				id: 'name',
@@ -78,12 +77,12 @@ export const es: Messages = {
 			{
 				id: 'start',
 				question: '¿Cómo empezó?',
-				answer: 'Texto de ejemplo: dos o tres frases sobre cómo empezó PIBI.'
+				answer: 'Todo empezó con ganas de hacer un servidor de Minecraft público para todos los estudiantes de Uniovi. Después de llevar un servidor modded con un grupo reducido, lanzamos el servidor público.'
 			},
 			{
 				id: 'ideas',
 				question: '¿Cómo se elige qué construir?',
-				answer: 'Texto de ejemplo: dos o tres frases sobre cómo elegimos.'
+				answer: 'En base a nuestros intereses personales, tiempo y ganas.'
 			},
 			{
 				id: 'join',
@@ -93,7 +92,7 @@ export const es: Messages = {
 			{
 				id: 'contact',
 				question: '¿Cómo contactar con PIBI?',
-				answer: 'Texto de ejemplo: aquí va cómo contactarnos.'
+				answer: 'Para cualquier consulta, duda, sugerencia: theoficialpibi@gmail.com'
 			}
 		]
 	},

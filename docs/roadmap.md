@@ -30,7 +30,7 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Automatic publishing on GitHub Pages, prepared
   - [ ] Check the published site: HTTPS, status 404 on missing pages, links
   - [ ] Test in Firefox, Safari and real phones, and with a screen reader; the negative effect is the riskiest part
-  - [ ] Real content instead of placeholders (written by the user): projects, posts, members, home photos and texts, About, contact, address of the Minecraft server's website, then set `listed` to `true` in `src/lib/site.ts`
+  - [ ] Real content instead of placeholders (written by the user): projects, posts, roles and introductions of the members, home photos, address of the Minecraft server's website, then set `listed` to `true` in `src/lib/site.ts`
 - [ ] **7. Soon after launch:**
   - [x] Automatic type check and build on every push
   - [ ] A few automatic browser tests

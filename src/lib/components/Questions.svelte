@@ -6,6 +6,9 @@
 
 	let { title, questions }: { title: string; questions: Question[] } = $props();
 
+	/** Addresses in the answers become links. The brackets make split() keep them. */
+	const email = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+
 	let open: string | null = $state(null);
 
 	function toggle(event: MouseEvent, id: string) {
@@ -42,7 +45,11 @@
 					</button>
 				</h3>
 				<div class="panel" id="{id}-answer">
-					<div class="clip"><p>{answer}</p></div>
+					<div class="clip"><p>
+							{#each answer.split(email) as part, i (i)}
+								{#if i % 2}<a href="mailto:{part}">{part}</a>{:else}{part}{/if}
+							{/each}
+						</p></div>
 				</div>
 			</li>
 		{/each}

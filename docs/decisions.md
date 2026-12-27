@@ -47,11 +47,10 @@
 
 - Visual direction: mood, typography, layout
 - An SVG of the logo would stay sharp at any size; the current file is 1280 × 720 pixels
-- Home page: the real photos, phrase and texts; whether photos also change by themselves
-- About page: the real sentence and answers
+- Home page: the real photos; whether photos also change by themselves
+- About page: what the name means, and the members' roles and introductions
 - Address of the Minecraft server's website
 - Member photos or avatars
-- Contact method
 - GitHub address for the bottom bar
 
 ## Deferred

@@ -6,35 +6,34 @@ export const en = {
 	language: 'Language',
 	nav: { home: 'Home', projects: 'Projects', blog: 'Blog', about: 'About' },
 	home: {
-		phrase: ['We build what', 'we wish existed.'],
+		phrase: ['Little sleep', 'and pure enthusiasm.'],
 		photos: { previous: 'Previous photo', next: 'Next photo', down: 'Scroll down' },
 		contents: 'Contents',
-		// Placeholder texts, to be replaced.
 		intro: [
 			{
 				id: 'about',
 				title: 'Who we are',
-				lead: 'A small group of university friends who build things together.',
-				text: 'Placeholder: a short paragraph about the group.'
+				lead: 'Great question.',
+				text: "We don't know either. PIBI."
 			},
 			{
 				id: 'mission',
 				title: 'Mission',
-				lead: 'Turn the ideas we talk about into things people can use.',
-				text: 'Placeholder: a short paragraph about how we work.'
+				lead: 'To catalyze the exponential transformation of the global ecosystem through disruptive, human-centric, AI-ready solutions.',
+				text: 'In other words, building stuff we like.'
 			},
 			{
 				id: 'vision',
 				title: 'Vision',
-				lead: 'A place where curious people learn by building.',
-				text: 'Placeholder: a short paragraph about where we want to go.'
+				lead: "To be the global benchmark in paradigms that don't exist yet, for clients who don't either.",
+				text: 'In other words, hanging out.'
 			}
 		],
 		allProjects: 'All projects',
 		latest: 'Latest posts',
 		allPosts: 'All posts'
 	},
-	blogIntro: 'What we learn while building.',
+	blogIntro: 'Occasional posts about what we learn along the way.',
 	months: 'Months',
 	projectsIntro: 'Things we have built, and things we are still building.',
 	project: {
@@ -68,7 +67,7 @@ export const en = {
 		notes: { blog: 'Read what we learn while building.', contact: 'See how to reach us.' },
 		questionsTitle: 'Questions',
 		contact: 'Contact',
-		// Placeholder answers, to be replaced. Keep the id "contact": other pages link to it.
+		// Keep the id "contact": other pages link to it.
 		questions: [
 			{
 				id: 'name',
@@ -78,18 +77,18 @@ export const en = {
 			{
 				id: 'start',
 				question: 'How did it start?',
-				answer: 'Placeholder: two or three sentences about how PIBI started.'
+				answer: 'It all started with wanting to make a public Minecraft server for every student at the University of Oviedo. After running a modded server for a small group, we launched the public one.'
 			},
 			{
 				id: 'ideas',
 				question: 'How do you choose what to build?',
-				answer: 'Placeholder: two or three sentences about how we choose.'
+				answer: 'Based on what interests us, and on how much time and energy we have.'
 			},
 			{ id: 'join', question: 'Can I join?', answer: 'Not at the moment. That may change.' },
 			{
 				id: 'contact',
 				question: 'How do I reach you?',
-				answer: 'Placeholder: how to reach us goes here.'
+				answer: 'For any question or suggestion: theoficialpibi@gmail.com'
 			}
 		] as Question[]
 	},

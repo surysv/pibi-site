@@ -3,7 +3,7 @@
 	"status": "finished",
 	"color": "blue",
 	"featured": true,
-	"members": ["member-1", "member-2"],
+	"members": ["pablo", "patas"],
 	"tags": ["example"],
 	"links": []
 }

@@ -37,7 +37,7 @@ my-project/
 	"status": "active",
 	"color": "green",
 	"featured": true,
-	"members": ["member-1", "member-2"],
+	"members": ["pablo", "patas"],
 	"website": "https://example.com",
 	"links": [{ "label": "GitHub", "url": "https://github.com/example" }]
 }
@@ -76,7 +76,7 @@ The same idea, in `src/content/posts/<address>/`, with `meta.json`, `en.md` and 
 ```json
 {
 	"date": "2026-12-31",
-	"author": "member-1"
+	"author": "pablo"
 }
 ```
 
@@ -108,20 +108,16 @@ If a title or summary contains a colon followed by a space, put it in quotes: `t
 
 ## Add or edit a member
 
-Members are in `src/content/members.ts`. The current ones are generated placeholders. Replace the whole list with this:
+Members are in `src/content/members.ts`. Each one looks like this:
 
 ```ts
-import type { Member } from '#lib/types.ts';
-
-export const members: Member[] = [
-	{
-		id: 'ana',
-		name: 'Ana Example',
-		role: { en: 'Developer', es: 'Desarrolladora' },
-		bio: { en: 'A short introduction.', es: 'Una breve presentación.' },
-		links: [{ label: 'GitHub', url: 'https://github.com/example' }]
-	}
-];
+{
+	id: 'ana',
+	name: 'Ana',
+	role: { en: 'Developer', es: 'Desarrolladora' },
+	bio: { en: 'A short introduction.', es: 'Una breve presentación.' },
+	links: [{ label: 'GitHub', url: 'https://github.com/example' }]
+}
 ```
 
 The names appear in the sentence of the About page, in this order, with commas and "and" added for you. The role, introduction and links show when a visitor points at a name or taps it. First names work best, because the sentence is very large.
@@ -143,7 +139,7 @@ Its texts are in `about`, in both `src/lib/i18n/en.ts` and `es.ts`.
 
 The colours are given in turn. Keep the sentence short, so that it fits on one screen.
 
-**The questions** are in `about.questions`. To add one, copy another and give it a new `id`, the same in both languages. Do not change the `id` of `contact`, because other pages link to it.
+**The questions** are in `about.questions`. Email addresses in the answers become links. To add one, copy another and give it a new `id`, the same in both languages. Do not change the `id` of `contact`, because other pages link to it.
 
 ## Change the home page photos
 
