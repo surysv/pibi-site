@@ -25,6 +25,9 @@
 | Contents list with a yellow marker that slides between sections (`Contents.svelte`) | High contrast and simple, with some movement |
 | The visitor changes the photos: click, swipe or keyboard | Provisional; nobody loses a photo halfway through |
 | No page transitions | A page-tall cursor typing over the page was tested and rejected |
+| Projects open in place as wide photos (`ProjectRows.svelte`) | Chosen from two rounds of drafts |
+| Every project keeps a page here, and gets a button to its own website if it has one | Provisional; the page tells recruiters what we did, whatever the other website is about |
+| Photos go from edge to edge, text stays in a column | Keeps the home and projects pages consistent on large monitors |
 
 ## Open
 
@@ -32,6 +35,7 @@
 - Final logo file (SVG preferred); `logo_example.png` is a screenshot
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - Heading font: the current sans, or a heavy slab like the logo's lettering
+- Address of the Minecraft server's website
 - Domain
 - Member photos or avatars
 - Contact method

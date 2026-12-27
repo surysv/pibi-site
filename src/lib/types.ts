@@ -14,17 +14,26 @@ export interface Member {
 	links: Link[];
 }
 
+/**
+ * Brand colours that photos can be shown in. Not yellow: the text over it, on its negative,
+ * would be hard to read.
+ */
+export type PhotoColor = 'blue' | 'red' | 'green' | 'pink';
+
 /** One photo of the home page */
 export interface Slide {
 	photo: string;
-	/** Brand colour the photo is shown in. */
-	color: 'blue' | 'red' | 'green' | 'pink';
+	color: PhotoColor;
 }
 
 /** src/content/projects/<slug>/meta.json */
 export interface ProjectMeta {
 	date: string;
 	status: 'active' | 'finished' | 'paused';
+	/** Colour of its photo: the file photo.webp, .jpg or .png next to meta.json. */
+	color: PhotoColor;
+	/** Address of the project's own website, if it has one. */
+	website?: string;
 	/** Shown on the home page. */
 	featured?: boolean;
 	/** Member ids. */
@@ -49,5 +58,5 @@ export interface Text {
 
 /** One project or post, in one language. */
 export type Entry<Meta> = Meta & Text & { slug: string; lang: Lang };
-export type Project = Entry<ProjectMeta>;
+export type Project = Entry<ProjectMeta> & { photo?: string };
 export type Post = Entry<PostMeta>;

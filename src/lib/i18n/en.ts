@@ -32,7 +32,10 @@ export const en = {
 		latest: 'Latest posts',
 		allPosts: 'All posts'
 	},
+	projectsIntro: 'Things we have built, and things we are still building.',
 	project: {
+		more: 'Read more',
+		website: 'Visit its website',
 		status: { active: 'Active', finished: 'Finished', paused: 'Paused' },
 		builtBy: 'Built by',
 		links: 'Links'

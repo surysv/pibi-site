@@ -2,10 +2,11 @@
 
 Website for **PIBI**, a small group of university friends who build things together, such as the university Minecraft server. It presents our work and the people behind it, in Spanish and English.
 
-**Status:** working skeleton with placeholder content. The design has not started.
+**Status:** in progress. The home and projects pages are designed; the content is still placeholder.
 
 ## Docs
 
+- [Adding content](docs/adding-content.md): how to add projects, posts, members and photos
 - [Brief](docs/brief.md): what the site is, who it is for, and its structure
 - [Roadmap](docs/roadmap.md): the steps and where we are
 - [Decisions](docs/decisions.md): what is settled, and what is still open
@@ -34,15 +35,7 @@ npm run build    # static site in build/
 
 ## Adding content
 
-**Post:** create `src/content/posts/<slug>/` with `meta.json` (date, author, tags), `en.md` and `es.md`. The slug becomes the URL. Copy an existing folder to start.
-
-**Project:** the same, in `src/content/projects/<slug>/`. `featured: true` shows it on the home page.
-
-**Member:** edit `src/content/members.ts`. Posts and projects refer to members by `id`.
-
-**Home page:** photos and their colours are in `src/content/home.ts`. The phrase and the texts below it are under `home` in `src/lib/i18n/en.ts` and `es.ts`.
-
-Each `.md` file starts with a `title` and a `summary`. The Markdown can also use Svelte components. All `meta.json` fields are described in `src/lib/types.ts`. The build stops with a clear message if a translation is missing or a member does not exist.
+See the step-by-step guide: [docs/adding-content.md](docs/adding-content.md).
 
 ## Deploying
 

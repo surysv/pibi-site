@@ -1,6 +1,7 @@
 {
 	"date": "2026-12-01",
 	"status": "paused",
+	"color": "pink",
 	"featured": false,
 	"members": ["member-3"],
 	"tags": ["example"],

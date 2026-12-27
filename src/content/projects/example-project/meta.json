@@ -1,6 +1,7 @@
 {
 	"date": "2026-12-02",
 	"status": "finished",
+	"color": "blue",
 	"featured": true,
 	"members": ["member-1", "member-2"],
 	"tags": ["example"],

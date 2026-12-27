@@ -34,7 +34,10 @@ export const es: Messages = {
 		latest: 'Últimas entradas',
 		allPosts: 'Todas las entradas'
 	},
+	projectsIntro: 'Cosas que hemos construido y cosas que seguimos construyendo.',
 	project: {
+		more: 'Leer más',
+		website: 'Visitar su web',
 		status: { active: 'Activo', finished: 'Terminado', paused: 'En pausa' },
 		builtBy: 'Hecho por',
 		links: 'Enlaces'

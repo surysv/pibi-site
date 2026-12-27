@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import TintedPhoto from '#lib/components/TintedPhoto.svelte';
 	import type { Slide } from '#lib/types.ts';
 
 	interface Props {
@@ -223,12 +224,11 @@
 						'photo',
 						{ current: i === current, previous: i === previous, peeking: i === peeking }
 					]}
-					style:--color="var(--{slide.color})"
 					style:clip-path={i === peeking ? clip(peek.step, peek.size) : undefined}
 					bind:this={photos[i]}
 				>
 					<!-- The other photos wait until the first one has had its turn. -->
-					<img src={i === 0 || mounted ? slide.photo : undefined} alt="" draggable="false" />
+					<TintedPhoto src={i === 0 || mounted ? slide.photo : undefined} color={slide.color} />
 				</div>
 			{/each}
 		</div>
@@ -298,21 +298,6 @@
 		z-index: 2;
 		visibility: visible;
 		transition: clip-path 0.12s linear;
-	}
-	/* One colour: a grey photo multiplied by a brand colour */
-	.photo::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: var(--color);
-		mix-blend-mode: multiply;
-	}
-	img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		filter: grayscale(1) contrast(1.1) brightness(1.25);
 	}
 
 	h1 {

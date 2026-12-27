@@ -13,7 +13,7 @@ PIBI is not admitting new members for now, so the site has no "join us" section.
 ## Current content
 
 - 3 members
-- Several public projects over time; the Minecraft server is one of them
+- Several public projects over time; the Minecraft server is one of them, and it will have its own separate website that our project page leads to
 
 The user writes all real content. Everything in the repo now is a placeholder. The project section must stay easy to extend.
 
@@ -46,6 +46,8 @@ What we know so far:
 - **The idea behind the logo:** the name is "selected", like text on a screen, and the selection turns the colours of the image behind it into their negative. This is exact: blue and yellow are each other's negative, and so are green and pink. We reuse this effect on the site, sparingly.
 - **Top bar:** bold, solid colour, inspired by modern websites. Logo blue for now, very open to change.
 - **Home page:** a carousel of 5 or 6 photos that fills almost the whole screen, with a large vision or mission phrase at the bottom. The user likes Patreon's home page (`examples/patreon.png`) as inspiration, but it must fit our own design line. The user will write the final text. After it comes a calm white section with text (about, mission or vision), as on large tech companies' home pages, to balance the strong colour. Rejected in drafts: photos cut into shapes, photo columns, and a selection box that follows the mouse. **Chosen direction: "growing selection"**: as the visitor scrolls, the selection behind the phrase grows over the photo until it becomes the white page. The white part has a table of contents. The growth must start from the selected words, never from a line that appears out of nowhere. There is no photo counter: the mouse cursor is a small arrow pointing left or right, depending on the side of the screen, and the next photo peeks in from the edge as the mouse gets near. Large arrow cursors were rejected for being in the way. Text and rows must not stretch too wide on large monitors.
+- **Projects page:** a sentence, then rows that open in place: the row becomes a wide photo with its title selected. An open project must leave the closed ones in view on a normal monitor. No contents list and no giant page title.
+- **Wide screens:** photos go from edge to edge, while text stays in a column that ends at the same place on every page.
 
 ## People
 

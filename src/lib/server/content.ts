@@ -4,7 +4,7 @@
  */
 import { members } from '../../content/members.ts';
 import { langs, type Lang } from '#lib/i18n/index.ts';
-import type { Entry, Member, PostMeta, ProjectMeta, Text } from '#lib/types.ts';
+import type { Entry, Member, PhotoColor, PostMeta, Project, ProjectMeta, Text } from '#lib/types.ts';
 
 type Files<T> = Record<string, T>;
 
@@ -43,7 +43,14 @@ function load<Meta extends { date: string }>(
 		.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-const projects = load<ProjectMeta>(
+const photoColors: PhotoColor[] = ['blue', 'red', 'green', 'pink'];
+const photos: Files<string> = import.meta.glob('/src/content/projects/*/photo.{webp,jpg,png}', {
+	eager: true,
+	query: '?url',
+	import: 'default'
+});
+
+const projects: Project[] = load<ProjectMeta>(
 	'projects',
 	import.meta.glob('/src/content/projects/*/meta.json', { eager: true, import: 'default' }),
 	import.meta.glob('/src/content/projects/*/*.md', {
@@ -52,7 +59,14 @@ const projects = load<ProjectMeta>(
 		import: 'metadata'
 	}),
 	(meta) => meta.members ?? []
-);
+).map((project) => {
+	const dir = `/src/content/projects/${project.slug}`;
+	if (!photoColors.includes(project.color)) {
+		throw new Error(`${dir}/meta.json needs a "color": ${photoColors.join(', ')}`);
+	}
+	const photo = Object.keys(photos).find((path) => path.startsWith(`${dir}/`));
+	return { ...project, photo: photo && photos[photo] };
+});
 
 const posts = load<PostMeta>(
 	'posts',

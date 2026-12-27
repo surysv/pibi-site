@@ -17,6 +17,9 @@
 		{t.status[project.status]} · {t.builtBy}
 		{data.members.join(', ')}
 	</p>
+	{#if project.website}
+		<p><a href={project.website}>{t.website} ↗</a></p>
+	{/if}
 	{#if project.links?.length}
 		<h2>{t.links}</h2>
 		<ul>

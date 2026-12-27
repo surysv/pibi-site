@@ -10,7 +10,8 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Bottom bar, first version
 - [ ] **4. Home page design (current):** photo carousel inspired by Patreon's home page; iterate until it feels right; it sets the style for the rest
   - [x] First version in the site, with placeholder photos and texts
-- [ ] **5. Content:** real projects, posts and members (written by the user), with their pages designed; member profile pages with CV
+- [ ] **5. Content (started):** real projects, posts and members (written by the user), with their pages designed; member profile pages with CV
+  - [x] Projects page, first version
 - [ ] **6. Launch:** the user's own server, domain, link previews, accessibility and mobile checks
 - [ ] **7. Extras:** ideas include live Minecraft server status, RSS, dark mode and animations
 

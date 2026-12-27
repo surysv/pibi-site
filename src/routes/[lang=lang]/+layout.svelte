@@ -10,6 +10,7 @@
 	let { children, params }: LayoutProps = $props();
 	const lang = $derived(params.lang);
 	const t = $derived(messages[lang]);
+	const fullWidth = ['/[lang=lang]', '/[lang=lang]/projects'];
 	const sections = ['projects', 'blog', 'members'] as const;
 
 	// The server sets this on page load; keep it right when switching without a reload.
@@ -41,7 +42,7 @@
 	<LangSwitcher {lang} />
 </header>
 
-<main id="content" class={{ full: page.route.id === '/[lang=lang]' }} tabindex="-1">
+<main id="content" class={{ full: fullWidth.includes(page.route.id ?? '') }} tabindex="-1">
 	{@render children()}
 </main>
 
@@ -108,7 +109,7 @@
 		margin-inline: auto;
 		padding: var(--space-m);
 	}
-	/* The home page lays itself out from edge to edge. */
+	/* These pages lay themselves out, because their photos go from edge to edge. */
 	main.full {
 		max-width: none;
 		padding: 0;
