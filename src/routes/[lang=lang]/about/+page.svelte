@@ -4,6 +4,7 @@
 	its links can be reached.
 -->
 <script lang="ts">
+	import logo from '#lib/assets/logo-trimmed.webp';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import Questions from '#lib/components/Questions.svelte';
 	import { href } from '#lib/href.ts';
@@ -131,29 +132,33 @@
 		onclick={part.href?.startsWith('#') ? glide : undefined}
 		{...preview(part.id)}>{part.text}</a>{/if}{/each}</p>
 
-	<!-- All of them share one place, so nothing moves when they change. -->
-	<div class="details">
-		<p class={{ on: !shown }}>{t.hint}</p>
-		{#each words as word (word.id)}
-			<div id={word.id} class={{ on: shown === word.id }} style={paint(word.order)}>
-				{#if word.member}
-					<p><strong class="role">{word.member.role[lang]}</strong></p>
-					<p>{word.member.bio[lang]}</p>
-					{#if word.member.links.length}
-						<p class="links">
-							{#each word.member.links as link (link.url)}
-								<a href={link.url}>{link.label} ↗</a>
-							{/each}
-						</p>
+	<div class="below">
+		<!-- All of them share one place, so nothing moves when they change. -->
+		<div class="details">
+			<p class={{ on: !shown }}>{t.hint}</p>
+			{#each words as word (word.id)}
+				<div id={word.id} class={{ on: shown === word.id }} style={paint(word.order)}>
+					{#if word.member}
+						<p><strong class="role">{word.member.role[lang]}</strong></p>
+						<p>{word.member.bio[lang]}</p>
+						{#if word.member.links.length}
+							<p class="links">
+								{#each word.member.links as link (link.url)}
+									<a href={link.url}>{link.label} ↗</a>
+								{/each}
+							</p>
+						{/if}
+					{:else}
+						<p>{word.note}</p>
 					{/if}
-				{:else}
-					<p>{word.note}</p>
-				{/if}
-			</div>
-		{/each}
-	</div>
+				</div>
+			{/each}
+		</div>
 
-	<a class="down" href="#questions" onclick={glide}>{t.questionsTitle} ↓</a>
+		<a class="down" href="#questions" onclick={glide}>{t.questionsTitle} ↓</a>
+
+		<div class="logo"><img src={logo} alt="PIBI" width="989" height="639" /></div>
+	</div>
 </div>
 
 <Questions title={t.questionsTitle} questions={t.questions} />
@@ -165,7 +170,9 @@
 		flex-direction: column;
 		/* Exactly the rest of the screen, so that the bottom bar stays out of sight */
 		min-height: calc(100svh - var(--bar-full));
-		padding: 2rem var(--page-side) 1.5rem;
+		padding: 2rem var(--page-side) 0;
+		/* The line that the logo stands on */
+		border-bottom: 2px solid var(--border);
 	}
 	h1 {
 		margin: 0 0 1rem;
@@ -207,9 +214,40 @@
 		}
 	}
 
-	.details {
+	/* The details and the link to the questions, with the logo on the right */
+	.below {
 		display: grid;
 		flex: 1;
+		grid-template: 'details logo' 1fr 'down logo' auto / 1fr clamp(14rem, 34vw, 44rem);
+		column-gap: 2rem;
+	}
+	.logo {
+		position: relative;
+		grid-area: logo;
+		min-height: 9rem;
+	}
+	/* As large as the space that the sentence leaves, always at the bottom right */
+	.logo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: right bottom;
+	}
+	@media (max-width: 40rem) {
+		.below {
+			grid-template: 'details details' 1fr 'down logo' auto / minmax(0, 1fr) 10.5rem;
+			column-gap: 1rem;
+		}
+		.logo {
+			min-height: 7rem;
+		}
+	}
+
+	.details {
+		display: grid;
+		grid-area: details;
 		align-items: start;
 		padding-block: 1.75rem;
 		font-size: 1.25rem;
@@ -256,7 +294,10 @@
 		text-underline-offset: 0.2em;
 	}
 	.down {
-		align-self: start;
+		grid-area: down;
+		align-self: end;
+		justify-self: start;
+		margin-bottom: 1.5rem;
 		font-size: 1.25rem;
 	}
 	.links a:hover,

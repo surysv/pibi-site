@@ -16,6 +16,7 @@
 | Shared facts in `meta.json`, text in `en.md` and `es.md` | Dates, members and links cannot drift between languages |
 | mdsvex for Markdown | Posts can include Svelte components later |
 | Colours sampled from the logo screenshot | They match the original logo (`src/lib/assets/logo.webp`) |
+| The whole logo appears on the About page (`logo-trimmed.webp`), standing on a line; the top bar keeps the name as text | In the bar it was too small, and its head has the same blue. Several versions were tried and discarded |
 | The site icon is the head with headphones, cut from the logo | The whole logo cannot be read at the size of a browser tab |
 | Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
 | Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
