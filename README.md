@@ -30,7 +30,7 @@ npm run build    # static site in build/
 | `src/content/` | Projects, posts, members and home page photos |
 | `src/lib/i18n/` | Interface texts in each language |
 | `src/app.css` | Colours, fonts and spacing |
-| `src/lib/assets/logo.png` | Logo (currently a screenshot, not shown anywhere yet) |
+| `src/lib/assets/logo.webp` | Logo. `icon.png` (browser tabs) and `icon-phone.png` (phone home screens) are cut from it |
 | `src/lib/components/` | Reusable pieces |
 | `src/routes/` | Pages |
 | `.github/workflows/` | Checks and publishes the site on every push |

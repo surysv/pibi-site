@@ -18,7 +18,7 @@ Small steps, each leaving a working site. Check in between steps.
 - [ ] **6. Ready for launch**, in this order:
   - [x] 404 page with a small game
   - [x] Font included in the site
-  - [ ] Push the code to GitHub and turn on Pages (the user; steps in [publishing.md](publishing.md))
+  - [x] Push the code to GitHub and turn on Pages (steps in [publishing.md](publishing.md))
   - [x] Design of the project and post pages (same item as in step 5)
   - [x] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
   - [x] Link previews: an image and a title when someone shares a page
@@ -31,7 +31,7 @@ Small steps, each leaving a working site. Check in between steps.
 - [ ] **7. Soon after launch:**
   - [x] Automatic type check and build on every push
   - [ ] A few automatic browser tests
-  - [ ] Icons for phone home screens, once the final logo exists
+  - [x] Icons for browser tabs and phone home screens
   - [ ] Make the 404 page work without JavaScript
 - [ ] **8. Extras and future projects:** shared leaderboard for the 404 game (needs a server), "beat my score" links, live Minecraft server status, RSS, private visitor statistics, a licence for the code, hiding unfinished posts, dark mode
 

@@ -15,7 +15,8 @@
 | Every post and project needs both languages, or the build fails | Content is translated by hand; this catches forgotten ones |
 | Shared facts in `meta.json`, text in `en.md` and `es.md` | Dates, members and links cannot drift between languages |
 | mdsvex for Markdown | Posts can include Svelte components later |
-| Colours sampled from the logo screenshot | Provisional until the real logo arrives |
+| Colours sampled from the logo screenshot | They match the original logo (`src/lib/assets/logo.webp`) |
+| The site icon is the head with headphones, cut from the logo | The whole logo cannot be read at the size of a browser tab |
 | Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
 | Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
 | Bottom bar matches the top bar and links to About, Contact and GitHub | Contact is one of the questions of the About page |
@@ -43,7 +44,7 @@
 ## Open
 
 - Visual direction: mood, typography, layout
-- Final logo file (SVG preferred); `logo_example.png` is a screenshot
+- An SVG of the logo would stay sharp at any size; the current file is 1280 × 720 pixels
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - About page: the real sentence and answers
 - Address of the Minecraft server's website
