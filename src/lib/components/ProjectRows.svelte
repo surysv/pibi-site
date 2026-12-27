@@ -5,6 +5,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import TintedPhoto from '#lib/components/TintedPhoto.svelte';
+	import { hold } from '#lib/hold.ts';
 	import { href } from '#lib/href.ts';
 	import { messages, type Lang } from '#lib/i18n/index.ts';
 	import type { Project } from '#lib/types.ts';
@@ -20,34 +21,14 @@
 
 	/** The slug of the open project: the first one to begin with. */
 	let open: string | null = $state(untrack(() => projects[0]?.slug ?? null));
-	let list: HTMLElement;
 
 	function toggle(event: MouseEvent, slug: string) {
 		open = open === slug ? null : slug;
 		hold(event.currentTarget as HTMLElement);
 	}
-
-	/** Keeps the clicked row under the mouse while the one above it closes. */
-	function hold(row: HTMLElement) {
-		const top = row.getBoundingClientRect().top;
-		const end = performance.now() + 700;
-		let taken = false;
-		const release = () => (taken = true);
-		addEventListener('wheel', release, { once: true, passive: true });
-		addEventListener('touchmove', release, { once: true, passive: true });
-		(function step() {
-			if (taken || performance.now() > end || !list.isConnected) {
-				removeEventListener('wheel', release);
-				removeEventListener('touchmove', release);
-				return;
-			}
-			scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
-			requestAnimationFrame(step);
-		})();
-	}
 </script>
 
-<ul bind:this={list}>
+<ul>
 	{#each projects as project, i (project.slug)}
 		<li class={{ open: open === project.slug }}>
 			<div class="photo"><TintedPhoto src={project.photo} color={project.color} lazy={i > 0} /></div>

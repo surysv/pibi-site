@@ -15,6 +15,22 @@ export interface Member {
 }
 
 /**
+ * A piece of the sentence of the About page: plain text, the names of all the members, or a
+ * coloured word that leads somewhere.
+ */
+export type SentencePart =
+	| string
+	| { members: true }
+	| { text: string; to: 'blog' | 'contact' | `projects/${string}` };
+
+/** A question of the About page. Links can point at its id. */
+export interface Question {
+	id: string;
+	question: string;
+	answer: string;
+}
+
+/**
  * Brand colours that photos can be shown in. Not yellow: the text over it, on its negative,
  * would be hard to read.
  */

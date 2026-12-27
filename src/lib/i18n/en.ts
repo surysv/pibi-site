@@ -1,8 +1,10 @@
+import type { Question, SentencePart } from '#lib/types.ts';
+
 export const en = {
 	tagline: 'We are a group of university friends who build things together.',
 	skipToContent: 'Skip to content',
 	language: 'Language',
-	nav: { home: 'Home', projects: 'Projects', blog: 'Blog', members: 'Members' },
+	nav: { home: 'Home', projects: 'Projects', blog: 'Blog', about: 'About' },
 	home: {
 		phrase: ['We build what', 'we wish existed.'],
 		photos: { previous: 'Previous photo', next: 'Next photo', down: 'Scroll down' },
@@ -43,12 +45,47 @@ export const en = {
 		links: 'Links'
 	},
 	post: { by: 'By' },
-	member: { more: 'More about', soon: 'Coming soon' },
 	about: {
 		title: 'About',
-		body: 'Placeholder: the story of PIBI goes here.',
+		sentence: [
+			'PIBI is ',
+			{ members: true },
+			', friends from university who build things like ',
+			{ text: 'a Minecraft server', to: 'projects/minecraft-server' },
+			', ',
+			{ text: 'write about it', to: 'blog' },
+			' and ',
+			{ text: 'like to talk', to: 'contact' },
+			'.'
+		] as SentencePart[],
+		hint: 'Choose a coloured word to know more.',
+		notes: { blog: 'Read what we learn while building.', contact: 'See how to reach us.' },
+		questionsTitle: 'Questions',
 		contact: 'Contact',
-		contactBody: 'Placeholder: how to reach us goes here.'
+		// Placeholder answers, to be replaced. Keep the id "contact": other pages link to it.
+		questions: [
+			{
+				id: 'name',
+				question: 'What does the name mean?',
+				answer: 'Nothing yet. We are still looking for words that fit the letters.'
+			},
+			{
+				id: 'start',
+				question: 'How did it start?',
+				answer: 'Placeholder: two or three sentences about how PIBI started.'
+			},
+			{
+				id: 'ideas',
+				question: 'How do you choose what to build?',
+				answer: 'Placeholder: two or three sentences about how we choose.'
+			},
+			{ id: 'join', question: 'Can I join?', answer: 'Not at the moment. That may change.' },
+			{
+				id: 'contact',
+				question: 'How do I reach you?',
+				answer: 'Placeholder: how to reach us goes here.'
+			}
+		] as Question[]
 	},
 	footer: { label: 'More pages', soon: 'Coming soon' },
 	error: {

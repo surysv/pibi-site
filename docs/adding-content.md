@@ -9,6 +9,7 @@ Keep `npm run dev` running to see your changes as you save. Before you commit, r
 | [Add a project](#add-a-project) | `src/content/projects/` |
 | [Write a post](#write-a-post) | `src/content/posts/` |
 | [Add or edit a member](#add-or-edit-a-member) | `src/content/members.ts` |
+| [Change the About page](#change-the-about-page) | `about` in `src/lib/i18n/en.ts` and `es.ts` |
 | [Change the home page photos](#change-the-home-page-photos) | `src/content/home.ts` |
 | [Change other texts](#change-other-texts) | `src/lib/i18n/en.ts` and `es.ts` |
 | Change colours, fonts or spacing | the top of `src/app.css` |
@@ -115,7 +116,26 @@ export const members: Member[] = [
 ];
 ```
 
+The names appear in the sentence of the About page, in this order, with commas and "and" added for you. The role, introduction and links show when a visitor points at a name or taps it. First names work best, because the sentence is very large.
+
 Projects and posts refer to members by `id`. If you change one, change it in every `meta.json` too; the build tells you which ones are left.
+
+## Change the About page
+
+Its texts are in `about`, in both `src/lib/i18n/en.ts` and `es.ts`.
+
+**The sentence** is `about.sentence`, a list of pieces that are joined together:
+
+| Piece | What it is |
+|---|---|
+| `'PIBI is '` | Plain text. Mind the spaces at the ends |
+| `{ members: true }` | The names of all the members |
+| `{ text: 'a Minecraft server', to: 'projects/minecraft-server' }` | A coloured word that links to a project, using its folder name. Shows the project's summary |
+| `{ text: 'write about it', to: 'blog' }` | Links to the blog. `to: 'contact'` leads to the contact question |
+
+The colours are given in turn. Keep the sentence short, so that it fits on one screen.
+
+**The questions** are in `about.questions`. To add one, copy another and give it a new `id`, the same in both languages. Do not change the `id` of `contact`, because other pages link to it.
 
 ## Change the home page photos
 
@@ -141,5 +161,4 @@ To make a photo lighter, convert it to WebP: `magick photo.jpg -resize 1920x -qu
 | Large phrase on the home page | `home.phrase`, one entry per line |
 | Who we are, mission and vision | `home.intro` |
 | Sentences above the projects and the blog | `projectsIntro` and `blogIntro` |
-| About page and contact | `about` |
 | Short description for search engines | `tagline` |

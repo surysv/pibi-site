@@ -23,7 +23,7 @@ Page list proposed and accepted as a starting point. Details can change.
 
 | Page | Purpose |
 |---|---|
-| Home | Who we are, featured work, latest posts, members, contact |
+| Home | Who we are, featured work, latest posts |
 | Projects | All projects |
 | Project detail | What, why, who, stack, links, status |
 | Blog and post | Devlogs, write-ups, announcements |
@@ -47,7 +47,7 @@ What we know so far:
 - **Home page:** a carousel of 5 or 6 photos that fills almost the whole screen, with a large vision or mission phrase at the bottom. The user likes Patreon's home page (`examples/patreon.png`) as inspiration, but it must fit our own design line. The user will write the final text. After it comes a calm white section with text (about, mission or vision), as on large tech companies' home pages, to balance the strong colour. Rejected in drafts: photos cut into shapes, photo columns, and a selection box that follows the mouse. **Chosen direction: "growing selection"**: as the visitor scrolls, the selection behind the phrase grows over the photo until it becomes the white page. The white part has a table of contents. The growth must start from the selected words, never from a line that appears out of nowhere. There is no photo counter: the mouse cursor is a small arrow pointing left or right, depending on the side of the screen, and the next photo peeks in from the edge as the mouse gets near. Large arrow cursors were rejected for being in the way. Text and rows must not stretch too wide on large monitors.
 - **Projects page:** a sentence, then rows that open in place: the row becomes a wide photo with its title selected. An open project must leave the closed ones in view on a normal monitor. No contents list and no giant page title.
 - **Blog page:** a sentence, then posts grouped by month, with the contents list at the side.
-- **About page:** replaces the Members page. PIBI is a small group and not a public one, so its members are only a part of the page, not the center of it. Being drafted.
+- **About page:** replaces the Members page. PIBI is a small group and not a public one, so its members are only a part of the page, not the center of it. One very large sentence fills the first screen, without the bottom bar in view. Its names and links are coloured words: the underline grows smoothly into a highlight, and more about them shows below. Questions that open in place, one at a time, come after it.
 - **Wide screens:** photos go from edge to edge, while text stays in a column that ends at the same place on every page.
 
 ## People

@@ -13,7 +13,7 @@ Small steps, each leaving a working site. Check in between steps.
 - [ ] **5. Content (started):** real projects, posts and members (written by the user), with their pages designed; member profile pages with CV
   - [x] Projects page, first version
   - [x] Blog page, first version
-  - [ ] About page, which replaces Members
+  - [x] About page, first version; it replaces Members
   - [ ] Design of the project and post pages
 - [ ] **6. Launch:** the user's own server, domain, link previews, accessibility and mobile checks
 - [ ] **7. Extras:** ideas include live Minecraft server status, RSS, dark mode and animations

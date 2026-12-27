@@ -87,42 +87,6 @@ pre {
 	color: #000;
 }
 
-/* Shared by project and member cards */
-.grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-	gap: var(--space-m);
-	padding: 0;
-	list-style: none;
-}
-
-.card {
-	height: 100%;
-	padding: var(--space-m);
-	border: 1px solid var(--border);
-	border-top: 0.5rem solid var(--accent, var(--blue));
-}
-
-.card > :first-child {
-	margin-top: 0;
-}
-
-.grid > :nth-child(5n + 1) {
-	--accent: var(--blue);
-}
-.grid > :nth-child(5n + 2) {
-	--accent: var(--yellow);
-}
-.grid > :nth-child(5n + 3) {
-	--accent: var(--red);
-}
-.grid > :nth-child(5n + 4) {
-	--accent: var(--green);
-}
-.grid > :nth-child(5n + 5) {
-	--accent: var(--pink);
-}
-
 .muted {
 	color: var(--muted);
 }

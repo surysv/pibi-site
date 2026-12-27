@@ -10,8 +10,8 @@
 	let { children, params }: LayoutProps = $props();
 	const lang = $derived(params.lang);
 	const t = $derived(messages[lang]);
-	const fullWidth = ['/[lang=lang]', '/[lang=lang]/projects', '/[lang=lang]/blog'];
-	const sections = ['projects', 'blog', 'members'] as const;
+	const fullWidth = ['/[lang=lang]', '/[lang=lang]/projects', '/[lang=lang]/blog', '/[lang=lang]/about'];
+	const sections = ['projects', 'blog', 'about'] as const;
 
 	// The server sets this on page load; keep it right when switching without a reload.
 	$effect(() => {

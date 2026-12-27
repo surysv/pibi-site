@@ -4,7 +4,7 @@ export const es: Messages = {
 	tagline: 'Somos un grupo de amigos de la universidad que construye cosas en equipo.',
 	skipToContent: 'Saltar al contenido',
 	language: 'Idioma',
-	nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog', members: 'Miembros' },
+	nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog', about: 'Nosotros' },
 	home: {
 		phrase: ['Construimos lo que', 'queremos que exista.'],
 		photos: { previous: 'Foto anterior', next: 'Foto siguiente', down: 'Bajar' },
@@ -45,12 +45,51 @@ export const es: Messages = {
 		links: 'Enlaces'
 	},
 	post: { by: 'Por' },
-	member: { more: 'Más sobre', soon: 'Próximamente' },
 	about: {
 		title: 'Sobre nosotros',
-		body: 'Texto de ejemplo: aquí va la historia de PIBI.',
+		sentence: [
+			'PIBI somos ',
+			{ members: true },
+			', amigos de la universidad que construimos cosas como ',
+			{ text: 'un servidor de Minecraft', to: 'projects/minecraft-server' },
+			', ',
+			{ text: 'escribimos sobre ello', to: 'blog' },
+			' y ',
+			{ text: 'disfrutamos charlando', to: 'contact' },
+			'.'
+		],
+		hint: 'Elige una palabra de color para saber más.',
+		notes: { blog: 'Lee lo que aprendemos construyendo.', contact: 'Mira cómo contactarnos.' },
+		questionsTitle: 'Preguntas',
 		contact: 'Contacto',
-		contactBody: 'Texto de ejemplo: aquí va cómo contactarnos.'
+		// Respuestas de ejemplo, por reemplazar. No cambies el id "contact": otras páginas lo enlazan.
+		questions: [
+			{
+				id: 'name',
+				question: '¿Qué significa el nombre?',
+				answer: 'Todavía nada. Seguimos buscando palabras que encajen con las letras.'
+			},
+			{
+				id: 'start',
+				question: '¿Cómo empezó?',
+				answer: 'Texto de ejemplo: dos o tres frases sobre cómo empezó PIBI.'
+			},
+			{
+				id: 'ideas',
+				question: '¿Cómo se elige qué construir?',
+				answer: 'Texto de ejemplo: dos o tres frases sobre cómo elegimos.'
+			},
+			{
+				id: 'join',
+				question: '¿Puedo unirme?',
+				answer: 'Por ahora no. Puede que cambie más adelante.'
+			},
+			{
+				id: 'contact',
+				question: '¿Cómo contactar con PIBI?',
+				answer: 'Texto de ejemplo: aquí va cómo contactarnos.'
+			}
+		]
 	},
 	footer: { label: 'Más páginas', soon: 'Próximamente' },
 	error: {

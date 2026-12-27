@@ -2,7 +2,7 @@
 
 Website for **PIBI**, a small group of university friends who build things together, such as the university Minecraft server. It presents our work and the people behind it, in Spanish and English.
 
-**Status:** in progress. The home and projects pages are designed; the content is still placeholder.
+**Status:** in progress. The home, projects, blog and About pages are designed; the content is still placeholder.
 
 ## Docs
 
@@ -30,7 +30,7 @@ npm run build    # static site in build/
 | `src/lib/i18n/` | Interface texts in each language |
 | `src/app.css` | Colours, fonts and spacing |
 | `src/lib/assets/logo.png` | Logo (currently a screenshot, not shown anywhere yet) |
-| `src/lib/components/` | Reusable pieces such as cards |
+| `src/lib/components/` | Reusable pieces |
 | `src/routes/` | Pages |
 
 ## Adding content

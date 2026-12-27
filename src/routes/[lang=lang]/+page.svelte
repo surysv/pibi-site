@@ -2,7 +2,6 @@
 	import { slides } from '../../content/home.ts';
 	import ContentsLayout from '#lib/components/ContentsLayout.svelte';
 	import Hero from '#lib/components/Hero.svelte';
-	import MemberCard from '#lib/components/MemberCard.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import RowList from '#lib/components/RowList.svelte';
 	import { href } from '#lib/href.ts';
@@ -16,8 +15,7 @@
 	const sections = $derived([
 		...t.home.intro.map(({ id, title }) => ({ id, title })),
 		{ id: 'projects', title: t.nav.projects },
-		{ id: 'posts', title: t.home.latest },
-		{ id: 'members', title: t.nav.members }
+		{ id: 'posts', title: t.home.latest }
 	]);
 	const projects = $derived(
 		data.projects.map((project) => ({
@@ -58,15 +56,6 @@
 		<h2>{t.home.latest}</h2>
 		<RowList rows={posts} />
 		<p><a href={href(lang, 'blog')}>{t.home.allPosts}</a></p>
-	</section>
-
-	<section id="members">
-		<h2>{t.nav.members}</h2>
-		<ul class="grid">
-			{#each data.members as member (member.id)}
-				<li><MemberCard {member} {lang} /></li>
-			{/each}
-		</ul>
 	</section>
 </ContentsLayout>
 

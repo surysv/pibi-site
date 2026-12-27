@@ -15,11 +15,10 @@
 | Every post and project needs both languages, or the build fails | Content is translated by hand; this catches forgotten ones |
 | Shared facts in `meta.json`, text in `en.md` and `es.md` | Dates, members and links cannot drift between languages |
 | mdsvex for Markdown | Posts can include Svelte components later |
-| Members are cards with an inactive "More about" link | CV profiles come later |
 | Colours sampled from the logo screenshot | Provisional until the real logo arrives |
 | Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
 | Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
-| Bottom bar matches the top bar and links to About, Contact and GitHub | Keeps the top bar for projects, blog and members. Contact is a section of the About page |
+| Bottom bar matches the top bar and links to About, Contact and GitHub | Contact is one of the questions of the About page |
 | Home page opens with full-screen photos, and the selection grows into the white page (`Hero.svelte`) | Chosen from three rounds of drafts; it turns the logo's idea into the scroll |
 | Each photo is shown in one brand colour, set in `src/content/home.ts` | Gives the logo's exact colour pairs and makes unrelated photos look like a set |
 | Contents list with a yellow marker that slides between sections (`Contents.svelte`) | High contrast and simple, with some movement |
@@ -29,7 +28,8 @@
 | Every project keeps a page here, and gets a button to its own website if it has one | Provisional; the page tells recruiters what we did, whatever the other website is about |
 | Photos go from edge to edge, text stays in a column | Keeps the home and projects pages consistent on large monitors |
 | Blog posts are grouped by month (`blog/+page.svelte`) | Chosen from six drafts |
-| No Members page: it becomes part of About (to do) | A page only with faces is too much for a small group that is not public |
+| No Members page and no members on the home page: they are part of About | A page only with faces is too much for a small group that is not public |
+| About is one large sentence with coloured words, then questions (`about/+page.svelte`, `Questions.svelte`) | Chosen from seven drafts; the group is introduced in one screen, and the details are there for whoever wants them |
 
 ## Open
 
@@ -37,7 +37,7 @@
 - Final logo file (SVG preferred); `logo_example.png` is a screenshot
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - Heading font: the current sans, or a heavy slab like the logo's lettering
-- About page: which draft (`drafts/about.html`)
+- About page: the real sentence and answers
 - Address of the Minecraft server's website
 - Domain
 - Member photos or avatars
@@ -47,4 +47,5 @@
 ## Deferred
 
 - Recruiting new members
+- Member profiles with CV
 - Polished language selector
