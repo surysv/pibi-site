@@ -18,17 +18,19 @@ Small steps, each leaving a working site. Check in between steps.
 - [ ] **6. Ready for launch**, in this order:
   - [x] 404 page with a small game
   - [x] Font included in the site
-  - [ ] Push the code to GitHub (the user will do it soon)
+  - [ ] Push the code to GitHub and turn on Pages (the user; steps in [publishing.md](publishing.md))
   - [x] Design of the project and post pages (same item as in step 5)
   - [x] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
   - [x] Link previews: an image and a title when someone shares a page
   - [x] Search engines: sitemap, and tags that connect the English and Spanish versions of each page
   - [ ] Buy the domain (very probably `pibi.dev`), and test a shared link once the site is online
-  - [ ] Server: HTTPS, compression, caching, security headers, `404.html` sent with status 404, and a repeatable way to deploy
+  - [x] Automatic publishing on GitHub Pages, prepared
+  - [ ] Check the published site: HTTPS, status 404 on missing pages, links
   - [ ] Test in Firefox, Safari and real phones, and with a screen reader; the negative effect is the riskiest part
-  - [ ] Real content instead of placeholders (written by the user)
+  - [ ] Real content instead of placeholders (written by the user), then set `listed` to `true` in `src/lib/site.ts`
 - [ ] **7. Soon after launch:**
-  - [ ] Automatic type check and build on every push, plus a few browser tests
+  - [x] Automatic type check and build on every push
+  - [ ] A few automatic browser tests
   - [ ] Icons for phone home screens, once the final logo exists
   - [ ] Make the 404 page work without JavaScript
 - [ ] **8. Extras and future projects:** shared leaderboard for the 404 game (needs a server), "beat my score" links, live Minecraft server status, RSS, private visitor statistics, a licence for the code, hiding unfinished posts, dark mode

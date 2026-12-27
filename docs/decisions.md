@@ -10,7 +10,7 @@
 | Plain CSS with variables | Full design control and easy restyling |
 | Spanish and English | Wanted from the start |
 | Code hosted on GitHub | Teamwork is expected later |
-| Site hosted on the user's own server | User's choice |
+| Hosted on GitHub Pages for now, from a public repository; the user's own server may come later | User's choice; free and simple |
 | Language in the URL (`/en/`, `/es/`); `/` redirects by saved choice, then browser language, then English | Every page can be linked in either language |
 | Every post and project needs both languages, or the build fails | Content is translated by hand; this catches forgotten ones |
 | Shared facts in `meta.json`, text in `en.md` and `es.md` | Dates, members and links cannot drift between languages |
@@ -36,7 +36,8 @@
 | Post pages have the contents list and the facts at the side | Chosen from the same drafts; matches the blog page and helps with long texts |
 | Reading time is calculated at build time, at 200 words per minute (`src/lib/server/content.ts`) | Nothing to fill in by hand |
 | `@sveltejs/enhanced-img` makes the copies of each photo at build time (`vite.config.ts`, `content.ts`, `TintedPhoto.svelte`) | People only add one good photo; made by the Svelte team and supported by mdsvex. Four widths for large photos, two for photos in texts, in AVIF and WebP |
-| The site's address is set only in `vite.config.ts` (`paths.origin`), `https://pibi.dev` for now | Provisional until the domain is bought; shared links, sitemap and robots file all use it |
+| GitHub gives the site's address to the build; `https://pibi.dev` in `vite.config.ts` is only the default | Connecting the domain needs no change in the code; shared links, sitemap and robots file all use it |
+| Pages ask search engines not to list them (`listed` in `src/lib/site.ts`) | Until real content replaces the placeholders |
 | Images for shared links are drawn at build time (`src/lib/server/preview.ts`) with `sharp`, in the look of the site | Nothing to design by hand for each project or post. They use their own copy of the font, so they come out the same on any computer |
 
 ## Open
@@ -46,7 +47,7 @@
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - About page: the real sentence and answers
 - Address of the Minecraft server's website
-- Domain: very probably `pibi.dev`, not bought yet; if it changes, edit `paths.origin` in `vite.config.ts`
+- Domain: very probably `pibi.dev`, not bought yet; how to connect it is in [publishing.md](publishing.md)
 - Member photos or avatars
 - Contact method
 - GitHub address for the bottom bar

@@ -1,15 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import SelectText from '#lib/components/SelectText.svelte';
-	import { href } from '#lib/href.ts';
+	import { href, segmentsOf } from '#lib/href.ts';
 	import { langNames, langs, langStorageKey, messages, type Lang } from '#lib/i18n/index.ts';
 
 	let { lang }: { lang: Lang } = $props();
 
 	// The current page's path without its language, so switching stays on the same page.
-	const segments = $derived(
-		page.url.pathname.split(`/${lang}/`).slice(1).join(`/${lang}/`).split('/').filter(Boolean)
-	);
+	const segments = $derived(segmentsOf(page.url.pathname, lang));
 
 	function remember(choice: Lang) {
 		try {

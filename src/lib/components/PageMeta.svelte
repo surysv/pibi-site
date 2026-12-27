@@ -1,7 +1,10 @@
 <!-- What browsers, search engines and shared links show about a page. -->
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { defaultLang, langFromPath, langs } from '#lib/i18n/index.ts';
+	import { href, segmentsOf } from '#lib/href.ts';
+	import { defaultLang, langFromPath, langs, type Lang } from '#lib/i18n/index.ts';
+	import { listed } from '#lib/site.ts';
 
 	interface Props {
 		title?: string;
@@ -16,10 +19,10 @@
 
 	const lang = $derived(langFromPath(page.url.pathname));
 	// The address of the site is set once, in vite.config.ts.
-	const address = $derived(page.url.origin + page.url.pathname);
-	const inLang = (other: string) =>
-		page.url.origin + page.url.pathname.replace(/^\/(\w+\/)?/, `/${other}/`);
-	const image = $derived(`${page.url.origin}/previews/${lang}/${preview}.jpg`);
+	const full = (path: string) => new URL(path, page.url.href).href;
+	const address = $derived(full(page.url.pathname));
+	const inLang = (other: Lang) => full(href(other, ...segmentsOf(page.url.pathname, lang)));
+	const image = $derived(full(resolve(`/previews/${lang}/${preview}.jpg` as '/')));
 	const locales = { en: 'en_GB', es: 'es_ES' };
 </script>
 
@@ -27,9 +30,8 @@
 	<title>{title ? `${title} · PIBI` : 'PIBI'}</title>
 	{#if description}<meta name="description" content={description} />{/if}
 
-	{#if page.error}
-		<meta name="robots" content="noindex" />
-	{:else}
+	{#if page.error || !listed}<meta name="robots" content="noindex" />{/if}
+	{#if !page.error}
 		<link rel="canonical" href={address} />
 		{#each langs as other (other)}
 			<link rel="alternate" hreflang={other} href={inLang(other)} />

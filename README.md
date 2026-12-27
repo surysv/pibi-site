@@ -7,6 +7,7 @@ Website for **PIBI**, a small group of university friends who build things toget
 ## Docs
 
 - [Adding content](docs/adding-content.md): how to add projects, posts, members and photos
+- [Publishing](docs/publishing.md): GitHub Pages, the domain, and search engines
 - [Brief](docs/brief.md): what the site is, who it is for, and its structure
 - [Roadmap](docs/roadmap.md): the steps and where we are
 - [Decisions](docs/decisions.md): what is settled, and what is still open
@@ -32,6 +33,7 @@ npm run build    # static site in build/
 | `src/lib/assets/logo.png` | Logo (currently a screenshot, not shown anywhere yet) |
 | `src/lib/components/` | Reusable pieces |
 | `src/routes/` | Pages |
+| `.github/workflows/` | Checks and publishes the site on every push |
 
 ## Adding content
 
@@ -39,4 +41,4 @@ See the step-by-step guide: [docs/adding-content.md](docs/adding-content.md).
 
 ## Deploying
 
-Run `npm run build` and serve `build/` with any web server, using `404.html` as the not-found page.
+Every push to `main` publishes the site on GitHub Pages. How it works, and how to connect the domain: [docs/publishing.md](docs/publishing.md).

@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-static';
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 
 /**
  * Images inside posts and projects. The text is 672 px wide, so 1344 is enough for sharp
@@ -34,19 +34,25 @@ const textImages: Plugin = {
 	}
 };
 
+/**
+ * The address of the site, for shared links and search engines. GitHub Pages gives its own when
+ * it publishes (.github/workflows/publish.yml); everywhere else these defaults are used.
+ */
+const { SITE_ORIGIN = 'https://pibi.dev', SITE_BASE = '' } = loadEnv('', '.', 'SITE_');
+
 export default defineConfig({
 	plugins: [
 		textImages,
 		enhancedImages(),
-		// Headings get an id, so that the contents list can link to them.
-		mdsvex({ extensions: ['.md'], heading_ids: true }),
+		// Headings get an id, so that the contents list can link to them. Links get the base.
+		mdsvex({ extensions: ['.md'], heading_ids: true, links: { base: { import: 'resolve', from: '$app/paths' } } }),
 		sveltekit({
 			compilerOptions: {
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			// The address of the site, for shared links and search engines. PROVISIONAL: not bought yet.
-			paths: { origin: 'https://pibi.dev' },
+			// The base is the folder the site is in, such as /pibi-site, or nothing.
+			paths: { origin: SITE_ORIGIN, base: SITE_BASE as '' | `/${string}` },
 			// Every page is prerendered into `build/`. The server shows 404.html for unknown URLs.
 			adapter: adapter({ fallback: '404.html' }),
 			// Every other page is found by following links from these.
