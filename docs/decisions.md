@@ -17,15 +17,19 @@
 | mdsvex for Markdown | Posts can include Svelte components later |
 | Members are cards with an inactive "More about" link | CV profiles come later |
 | Colours sampled from the logo screenshot | Provisional until the real logo arrives |
+| Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
+| Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
+| Bottom bar matches the top bar and links to About, Contact and GitHub | Keeps the top bar for projects, blog and members. Contact is a section of the About page |
 
 ## Open
 
-- Visual direction: mood, typography, layout, references
+- Visual direction: mood, typography, layout
 - Final logo file (SVG preferred); `logo_example.png` is a screenshot
+- Home page carousel: which photos, and how it behaves
 - Domain
 - Member photos or avatars
 - Contact method
-- Separate About page, or not
+- GitHub address for the bottom bar
 
 ## Deferred
 

@@ -12,6 +12,8 @@
 	--muted: #595959;
 	--border: #000;
 	--link: var(--blue);
+	--bar: var(--blue);
+	--bar-text: #fff;
 
 	--font-body: system-ui, sans-serif;
 	--font-heading: var(--font-body);
@@ -31,6 +33,10 @@
 }
 
 body {
+	/* Keeps the footer at the bottom on short pages. */
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 	margin: 0;
 	background: var(--bg);
 	color: var(--text);
@@ -63,6 +69,11 @@ pre {
 	overflow-x: auto;
 	padding: var(--space-m);
 	border: 1px solid var(--border);
+}
+
+::selection {
+	background: var(--yellow);
+	color: #000;
 }
 
 /* Shared by project and member cards */

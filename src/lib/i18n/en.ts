@@ -16,6 +16,13 @@ export const en = {
 	},
 	post: { by: 'By' },
 	member: { more: 'More about', soon: 'Coming soon' },
+	about: {
+		title: 'About',
+		body: 'Placeholder: the story of PIBI goes here.',
+		contact: 'Contact',
+		contactBody: 'Placeholder: how to reach us goes here.'
+	},
+	footer: { label: 'More pages', soon: 'Coming soon' },
 	error: {
 		notFound: 'This page does not exist.',
 		other: 'Something went wrong.',

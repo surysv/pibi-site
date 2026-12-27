@@ -18,6 +18,13 @@ export const es: Messages = {
 	},
 	post: { by: 'Por' },
 	member: { more: 'Más sobre', soon: 'Próximamente' },
+	about: {
+		title: 'Sobre nosotros',
+		body: 'Texto de ejemplo: aquí va la historia de PIBI.',
+		contact: 'Contacto',
+		contactBody: 'Texto de ejemplo: aquí va cómo contactarnos.'
+	},
+	footer: { label: 'Más páginas', soon: 'Próximamente' },
 	error: {
 		notFound: 'Esta página no existe.',
 		other: 'Algo ha salido mal.',

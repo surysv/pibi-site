@@ -28,7 +28,7 @@ Page list proposed and accepted as a starting point. Details can change.
 | Project detail | What, why, who, stack, links, status |
 | Blog and post | Devlogs, write-ups, announcements |
 | Members | One card per person; full profiles with CV later |
-| About | Our story and contact; may become a section of Home |
+| About | Our story and contact; linked from the bottom bar |
 
 Projects come before the blog, because they stay relevant even when nobody has posted recently. Projects and members link to each other.
 
@@ -38,7 +38,14 @@ Spanish and English, with a simple selector at first, to be refined later. Engli
 
 ## Look and feel
 
-Undecided, except that colours come from the logo for now: blue, yellow, red, green and pink, plus black and white. The design matters a lot to this project, and the user will provide examples. Fancier visuals and interactions come later; simple comes first.
+Still being decided, step by step. The design matters a lot to this project, and the user will provide examples. Fancier visuals and interactions come later; simple comes first.
+
+What we know so far:
+
+- **Colours** come from the logo for now: blue, yellow, red, green and pink, plus black and white.
+- **The idea behind the logo:** the name is "selected", like text on a screen, and the selection turns the colours of the image behind it into their negative. This is exact: blue and yellow are each other's negative, and so are green and pink. We reuse this effect on the site, sparingly.
+- **Top bar:** bold, solid colour, inspired by modern websites. Logo blue for now, very open to change.
+- **Home page:** a photo carousel as close to Patreon's home page as is practical. Not started.
 
 ## People
 
