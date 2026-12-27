@@ -14,6 +14,8 @@ Keep `npm run dev` running to see your changes as you save. Before you commit, r
 | [Change other texts](#change-other-texts) | `src/lib/i18n/en.ts` and `es.ts` |
 | Change colours, fonts or spacing | the top of `src/app.css` |
 
+**The quickest way is to copy an example folder** and change it: `src/content/projects/example-with-website/` or `src/content/posts/example-post/`. They use everything described below.
+
 ## Add a project
 
 1. Create a folder in `src/content/projects/`. Its name becomes the address, so use lowercase letters and hyphens: `my-project` gives `/en/projects/my-project/`.
@@ -87,7 +89,7 @@ This works in posts and in project pages:
 ```md
 ## A heading
 
-**Bold**, *italic*, [a link](https://example.com) and `code`.
+**Bold**, _italic_, [a link](https://example.com) and `code`.
 
 - A list
 
@@ -95,6 +97,10 @@ This works in posts and in project pages:
 ```
 
 Put images in the same folder as the text, and start their path with `./`. Always describe them, for people who cannot see them.
+
+For italics use `_`, because here a single `*` gives bold.
+
+Outside of code, the characters `{`, `}` and `<` have a special meaning. To show one, write it between backticks.
 
 If a title or summary contains a colon followed by a space, put it in quotes: `title: "PIBI: the beginning"`.
 

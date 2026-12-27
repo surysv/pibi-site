@@ -31,7 +31,9 @@
 			const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
 			return top < innerHeight * 0.3;
 		}).length;
-		current = atEnd ? sections.length - 1 : Math.max(0, passed - 1);
+		// Before any scrolling it is always the first, even if the screen is tall enough for more.
+		if (scrollY <= 0) current = 0;
+		else current = atEnd ? sections.length - 1 : Math.max(0, passed - 1);
 	}
 
 	function place() {
