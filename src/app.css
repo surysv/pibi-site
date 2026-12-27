@@ -1,3 +1,19 @@
+/* Noto Sans, with every weight in one file. Browsers download the italic only where it is used. */
+@font-face {
+	font-family: 'Noto Sans';
+	src: url('./lib/assets/fonts/noto-sans.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Noto Sans';
+	src: url('./lib/assets/fonts/noto-sans-italic.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
 /* Design tokens. The look is provisional: change it here first. */
 :root {
 	/* Sampled from the logo */
@@ -15,7 +31,7 @@
 	--bar: var(--blue);
 	--bar-text: #fff;
 
-	--font-body: system-ui, sans-serif;
+	--font-body: 'Noto Sans', system-ui, sans-serif;
 	--font-heading: var(--font-body);
 
 	--space-s: 0.5rem;

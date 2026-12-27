@@ -167,4 +167,5 @@ To make a photo lighter, convert it to WebP: `magick photo.jpg -resize 1920x -qu
 | Large phrase on the home page | `home.phrase`, one entry per line |
 | Who we are, mission and vision | `home.intro` |
 | Sentences above the projects and the blog | `projectsIntro` and `blogIntro` |
+| 404 page and its game | `error` |
 | Short description for search engines | `tagline` |

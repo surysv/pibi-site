@@ -30,16 +30,18 @@
 | Blog posts are grouped by month (`blog/+page.svelte`) | Chosen from six drafts |
 | No Members page and no members on the home page: they are part of About | A page only with faces is too much for a small group that is not public |
 | About is one large sentence with coloured words, then questions (`about/+page.svelte`, `Questions.svelte`) | Chosen from seven drafts; the group is introduced in one screen, and the details are there for whoever wants them |
+| Noto Sans, included in the site (`src/lib/assets/fonts/`) | It is the font the design was made with; before, each device showed its own. Open licence, 45 KB |
+| 404 page: "We have not built this page yet", with a small tower game beside it (`Tower.svelte`) | Chosen from six drafts. The message is the main thing, so the game stays small. The best score is kept in the visitor's browser |
 
 ## Open
 
 - Visual direction: mood, typography, layout
 - Final logo file (SVG preferred); `logo_example.png` is a screenshot
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
-- Heading font: the current sans, or a heavy slab like the logo's lettering
 - About page: the real sentence and answers
 - Address of the Minecraft server's website
-- Domain
+- Domain: very probably `pibi.dev`, not bought yet
+- Project and post pages: which draft (`drafts/detail.html`)
 - Member photos or avatars
 - Contact method
 - GitHub address for the bottom bar

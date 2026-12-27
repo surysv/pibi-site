@@ -89,7 +89,17 @@ export const en = {
 	},
 	footer: { label: 'More pages', soon: 'Coming soon' },
 	error: {
-		notFound: 'This page does not exist.',
+		notFound: 'We have not built this page yet.',
+		notFoundText: 'Or the address has a typo.',
+		game: {
+			title: 'Build something while you are here',
+			play: 'Play',
+			again: 'Again',
+			how: 'Click, tap or press space to drop the block',
+			score: 'Blocks',
+			best: 'Your best',
+			leaderboard: 'Leaderboard: not coming soon.'
+		},
 		other: 'Something went wrong.',
 		back: 'Back to the home page'
 	}

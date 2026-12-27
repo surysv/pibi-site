@@ -15,7 +15,21 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Blog page, first version
   - [x] About page, first version; it replaces Members
   - [ ] Design of the project and post pages
-- [ ] **6. Launch:** the user's own server, domain, link previews, accessibility and mobile checks
-- [ ] **7. Extras:** ideas include live Minecraft server status, RSS, dark mode and animations
+- [ ] **6. Ready for launch**, in this order:
+  - [x] 404 page with a small game
+  - [x] Font included in the site
+  - [ ] Push the code to GitHub (the user will do it soon)
+  - [ ] Design of the project and post pages (same item as in step 5)
+  - [ ] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
+  - [ ] Link previews: an image and a title when someone shares a page (needs the domain)
+  - [ ] Search engines: sitemap, and tags that connect the English and Spanish versions of each page (needs the domain)
+  - [ ] Server: HTTPS, compression, caching, security headers, `404.html` sent with status 404, and a repeatable way to deploy
+  - [ ] Test in Firefox, Safari and real phones, and with a screen reader; the negative effect is the riskiest part
+  - [ ] Real content instead of placeholders (written by the user)
+- [ ] **7. Soon after launch:**
+  - [ ] Automatic type check and build on every push, plus a few browser tests
+  - [ ] Icons for phone home screens, once the final logo exists
+  - [ ] Make the 404 page work without JavaScript
+- [ ] **8. Extras and future projects:** shared leaderboard for the 404 game (needs a server), "beat my score" links, live Minecraft server status, RSS, private visitor statistics, a licence for the code, hiding unfinished posts, dark mode
 
 Teamwork basics, such as a contributing guide and automatic checks, get added when others join.

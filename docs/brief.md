@@ -48,6 +48,7 @@ What we know so far:
 - **Projects page:** a sentence, then rows that open in place: the row becomes a wide photo with its title selected. An open project must leave the closed ones in view on a normal monitor. No contents list and no giant page title.
 - **Blog page:** a sentence, then posts grouped by month, with the contents list at the side.
 - **About page:** replaces the Members page. PIBI is a small group and not a public one, so its members are only a part of the page, not the center of it. One very large sentence fills the first screen, without the bottom bar in view. Its names and links are coloured words: the underline grows smoothly into a highlight, and more about them shows below. Questions that open in place, one at a time, come after it.
+- **404 page:** a joke first, that we have not built that page yet, and a small game to build something meanwhile. The leaderboard is "not coming soon".
 - **Wide screens:** photos go from edge to edge, while text stays in a column that ends at the same place on every page.
 
 ## People

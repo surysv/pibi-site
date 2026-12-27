@@ -93,7 +93,17 @@ export const es: Messages = {
 	},
 	footer: { label: 'Más páginas', soon: 'Próximamente' },
 	error: {
-		notFound: 'Esta página no existe.',
+		notFound: 'Todavía no hemos construido esta página.',
+		notFoundText: 'O la dirección tiene una errata.',
+		game: {
+			title: 'Construye algo mientras tanto',
+			play: 'Jugar',
+			again: 'Otra vez',
+			how: 'Haz clic, toca o pulsa espacio para soltar el bloque',
+			score: 'Bloques',
+			best: 'Tu récord',
+			leaderboard: 'Clasificación: próximamente no.'
+		},
 		other: 'Algo ha salido mal.',
 		back: 'Volver al inicio'
 	}
