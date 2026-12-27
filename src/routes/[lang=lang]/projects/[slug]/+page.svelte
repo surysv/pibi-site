@@ -22,7 +22,7 @@
 <!-- The key replays the selection when going from one project to the next. -->
 {#key project.slug}
 	<header>
-		<TintedPhoto src={project.photo} color={project.color} />
+		<TintedPhoto photo={project.photo} color={project.color} height="52svh" priority />
 		<div class="column"><h1>{project.title}</h1></div>
 	</header>
 {/key}

@@ -3,6 +3,8 @@
  * or an unknown member stop the build with a message naming the file.
  */
 import type { DocumentText } from 'mdsvex';
+import type { Picture } from '@sveltejs/enhanced-img';
+import { slides } from '../../content/home.ts';
 import { members } from '../../content/members.ts';
 import { langs, type Lang } from '#lib/i18n/index.ts';
 import type { Entry, Member, PhotoColor, PostMeta, Project, ProjectMeta, Text } from '#lib/types.ts';
@@ -55,9 +57,17 @@ function load<Meta extends { date: string }>(
 }
 
 const photoColors: PhotoColor[] = ['blue', 'red', 'green', 'pink'];
-const photos: Files<string> = import.meta.glob('/src/content/projects/*/photo.{webp,jpg,png}', {
+
+// The build makes these copies of each photo, and the browser picks one: see TintedPhoto.svelte.
+// Vite needs the options written out in both places.
+const photos: Files<Picture> = import.meta.glob('/src/content/projects/*/photo.{webp,jpg,png}', {
 	eager: true,
-	query: '?url',
+	query: '?enhanced&w=640;1080;1600;2560&format=avif;webp',
+	import: 'default'
+});
+const homePhotos: Files<Picture> = import.meta.glob('/src/lib/assets/home/*.{webp,jpg,png}', {
+	eager: true,
+	query: '?enhanced&w=640;1080;1600;2560&format=avif;webp',
 	import: 'default'
 });
 
@@ -77,7 +87,7 @@ const projects: Project[] = load<ProjectMeta>(
 		throw new Error(`${dir}/meta.json needs a "color": ${photoColors.join(', ')}`);
 	}
 	const photo = Object.keys(photos).find((path) => path.startsWith(`${dir}/`));
-	return { ...project, photo: photo && photos[photo] };
+	return { ...project, photo: photo ? photos[photo] : undefined };
 });
 
 const posts = load<PostMeta>(
@@ -95,6 +105,12 @@ const posts = load<PostMeta>(
 /** Newest first. */
 export const getProjects = (lang: Lang) => projects.filter((p) => p.lang === lang);
 export const getPosts = (lang: Lang) => posts.filter((p) => p.lang === lang);
+export const getSlides = () =>
+	slides.map(({ photo, color }) => {
+		const picture = homePhotos[`/src/lib/assets/home/${photo}`];
+		if (!picture) throw new Error(`src/content/home.ts names a missing photo: ${photo}`);
+		return { photo: picture, color };
+	});
 export const getMembers = (): Member[] => members;
 export const getMember = (id: string) => members.find((m) => m.id === id);
 

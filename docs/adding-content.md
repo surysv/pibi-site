@@ -65,7 +65,7 @@ summary: One or two sentences. They show when the project is opened in the list.
 The full text, for the project's own page ("Read more").
 ```
 
-**Photo:** at least 1920 px wide. It is shown as a wide band, so keep the subject near the middle. It also opens the project's own page. Its colours do not matter, because it is shown in the single colour you choose; photos inside the text keep theirs. Without a photo, only the colour shows.
+**Photo:** ideally 2560 px wide; [the site makes the lighter copies](#photos-what-the-site-does-for-you). It is shown as a wide band, so keep the subject near the middle. It also opens the project's own page. Its colours do not matter, because it is shown in the single colour you choose; photos inside the text keep theirs. Without a photo, only the colour shows.
 
 **To remove a project,** delete its folder.
 
@@ -147,18 +147,22 @@ The colours are given in turn. Keep the sentence short, so that it fits on one s
 
 ## Change the home page photos
 
-1. Put the photos in `src/lib/assets/home/`, at least 1920 px wide.
-2. In `src/content/home.ts`, import each one and add it to the list with its colour:
+1. Put the photos in `src/lib/assets/home/`.
+2. In `src/content/home.ts`, add the name of each file and its colour:
 
 ```ts
-import party from '#lib/assets/home/party.webp';
-
-export const slides: Slide[] = [{ photo: party, color: 'blue' }];
+export const slides: Slide[] = [{ photo: 'party.jpg', color: 'blue' }];
 ```
 
 They appear in this order. Five or six is a good number.
 
-To make a photo lighter, convert it to WebP: `magick photo.jpg -resize 1920x -quality 72 photo.webp`.
+## Photos: what the site does for you
+
+Use the original photo, straight from the camera or phone, in JPG, PNG or WebP. Around 2560 px wide is ideal for home and project photos. The build makes lighter copies in several sizes, and each device downloads the one it needs. The first build after adding photos takes longer.
+
+In the text of posts and projects, photos are treated the same way. GIFs are left as they are, so they keep moving, and so are SVGs. Long GIFs are very heavy, so keep them short.
+
+The repository keeps the originals, so avoid files over about 5 MB.
 
 ## Change other texts
 

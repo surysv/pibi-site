@@ -20,7 +20,7 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Font included in the site
   - [ ] Push the code to GitHub (the user will do it soon)
   - [x] Design of the project and post pages (same item as in step 5)
-  - [ ] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
+  - [x] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
   - [ ] Link previews: an image and a title when someone shares a page (needs the domain)
   - [ ] Search engines: sitemap, and tags that connect the English and Spanish versions of each page (needs the domain)
   - [ ] Server: HTTPS, compression, caching, security headers, `404.html` sent with status 404, and a repeatable way to deploy

@@ -7,10 +7,11 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import TintedPhoto from '#lib/components/TintedPhoto.svelte';
-	import type { Slide } from '#lib/types.ts';
+	import type { Picture } from '@sveltejs/enhanced-img';
+	import type { PhotoColor } from '#lib/types.ts';
 
 	interface Props {
-		slides: Slide[];
+		slides: { photo: Picture; color: PhotoColor }[];
 		/** One string per line. */
 		phrase: string[];
 		labels: { previous: string; next: string; down: string };
@@ -228,7 +229,12 @@
 					bind:this={photos[i]}
 				>
 					<!-- The other photos wait until the first one has had its turn. -->
-					<TintedPhoto src={i === 0 || mounted ? slide.photo : undefined} color={slide.color} />
+					<TintedPhoto
+						photo={i === 0 || mounted ? slide.photo : undefined}
+						color={slide.color}
+						height="100svh"
+						priority={i === 0}
+					/>
 				</div>
 			{/each}
 		</div>

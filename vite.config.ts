@@ -1,10 +1,43 @@
 import adapter from '@sveltejs/adapter-static';
+import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * Images inside posts and projects. The text is 672 px wide, so 1344 is enough for sharp
+ * screens; without this, a large photo would be sent at its full size. GIFs are kept as they
+ * are, because converting them would stop their animation.
+ */
+const textImages: Plugin = {
+	name: 'text-images',
+	enforce: 'pre',
+	async resolveId(source, importer, options) {
+		if (!importer?.split('?')[0].endsWith('.md') || !source.endsWith('?enhanced')) return;
+		const file = source.replace('?enhanced', '');
+		const settings = { ...options, skipSelf: true };
+		if (!file.endsWith('.gif')) {
+			return this.resolve(`${file}?enhanced&w=640;1344&format=avif;webp`, importer, settings);
+		}
+		const gif = await this.resolve(file, importer, settings);
+		return gif && `${gif.id}?unchanged`;
+	},
+	async load(id) {
+		if (!id.endsWith('.gif?unchanged')) return;
+		const file = id.replace('?unchanged', '');
+		// Every GIF starts with its size.
+		const start = new DataView(Uint8Array.from(await this.fs.readFile(file)).buffer);
+		const [w, h] = [start.getUint16(6, true), start.getUint16(8, true)];
+		// Imported without any options, or the image tool would convert it.
+		return `import src from ${JSON.stringify(file)};
+			export default { sources: {}, img: { src, w: ${w}, h: ${h} } };`;
+	}
+};
 
 export default defineConfig({
 	plugins: [
+		textImages,
+		enhancedImages(),
 		// Headings get an id, so that the contents list can link to them.
 		mdsvex({ extensions: ['.md'], heading_ids: true }),
 		sveltekit({

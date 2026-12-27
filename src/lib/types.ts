@@ -1,3 +1,4 @@
+import type { Picture } from '@sveltejs/enhanced-img';
 import type { Lang, Localized } from '#lib/i18n/index.ts';
 
 export interface Link {
@@ -38,6 +39,7 @@ export type PhotoColor = 'blue' | 'red' | 'green' | 'pink';
 
 /** One photo of the home page */
 export interface Slide {
+	/** Name of a file in src/lib/assets/home */
 	photo: string;
 	color: PhotoColor;
 }
@@ -82,5 +84,5 @@ export type Entry<Meta> = Meta &
 		/** Reading time. */
 		minutes: number;
 	};
-export type Project = Entry<ProjectMeta> & { photo?: string };
+export type Project = Entry<ProjectMeta> & { photo?: Picture };
 export type Post = Entry<PostMeta>;

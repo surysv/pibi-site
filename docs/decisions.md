@@ -35,6 +35,7 @@
 | Project pages open with the project's photo and its title selected | Chosen from six drafts; feels like the row of the list growing into a page |
 | Post pages have the contents list and the facts at the side | Chosen from the same drafts; matches the blog page and helps with long texts |
 | Reading time is calculated at build time, at 200 words per minute (`src/lib/server/content.ts`) | Nothing to fill in by hand |
+| `@sveltejs/enhanced-img` makes the copies of each photo at build time (`vite.config.ts`, `content.ts`, `TintedPhoto.svelte`) | People only add one good photo; made by the Svelte team and supported by mdsvex. Four widths for large photos, two for photos in texts, in AVIF and WebP |
 
 ## Open
 

@@ -31,7 +31,9 @@
 <ul>
 	{#each projects as project, i (project.slug)}
 		<li class={{ open: open === project.slug }}>
-			<div class="photo"><TintedPhoto src={project.photo} color={project.color} lazy={i > 0} /></div>
+			<div class="photo">
+				<TintedPhoto photo={project.photo} color={project.color} height="40svh" lazy={i > 0} />
+			</div>
 			<div class="column">
 				<h2>
 					<button

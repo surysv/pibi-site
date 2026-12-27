@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { slides } from '../../content/home.ts';
 	import ContentsLayout from '#lib/components/ContentsLayout.svelte';
 	import Hero from '#lib/components/Hero.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
@@ -35,7 +34,7 @@
 
 <PageMeta description={t.tagline} />
 
-<Hero {slides} phrase={t.home.phrase} labels={t.home.photos} target="#{sections[0].id}" />
+<Hero slides={data.slides} phrase={t.home.phrase} labels={t.home.photos} target="#{sections[0].id}" />
 
 <ContentsLayout label={t.home.contents} {sections}>
 	{#each t.home.intro as part (part.id)}
