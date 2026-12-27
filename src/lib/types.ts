@@ -14,6 +14,13 @@ export interface Member {
 	links: Link[];
 }
 
+/** One photo of the home page */
+export interface Slide {
+	photo: string;
+	/** Brand colour the photo is shown in. */
+	color: 'blue' | 'red' | 'green' | 'pink';
+}
+
 /** src/content/projects/<slug>/meta.json */
 export interface ProjectMeta {
 	date: string;

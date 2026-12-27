@@ -45,7 +45,7 @@ What we know so far:
 - **Colours** come from the logo for now: blue, yellow, red, green and pink, plus black and white.
 - **The idea behind the logo:** the name is "selected", like text on a screen, and the selection turns the colours of the image behind it into their negative. This is exact: blue and yellow are each other's negative, and so are green and pink. We reuse this effect on the site, sparingly.
 - **Top bar:** bold, solid colour, inspired by modern websites. Logo blue for now, very open to change.
-- **Home page:** a photo carousel as close to Patreon's home page as is practical. Not started.
+- **Home page:** a carousel of 5 or 6 photos that fills almost the whole screen, with a large vision or mission phrase at the bottom. The user likes Patreon's home page (`examples/patreon.png`) as inspiration, but it must fit our own design line. The user will write the final text. After it comes a calm white section with text (about, mission or vision), as on large tech companies' home pages, to balance the strong colour. Rejected in drafts: photos cut into shapes, photo columns, and a selection box that follows the mouse. **Chosen direction: "growing selection"**: as the visitor scrolls, the selection behind the phrase grows over the photo until it becomes the white page. The white part has a table of contents. The growth must start from the selected words, never from a line that appears out of nowhere. There is no photo counter: the mouse cursor is a small arrow pointing left or right, depending on the side of the screen, and the next photo peeks in from the edge as the mouse gets near. Large arrow cursors were rejected for being in the way. Text and rows must not stretch too wide on large monitors.
 
 ## People
 

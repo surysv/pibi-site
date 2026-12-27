@@ -4,7 +4,30 @@ export const en = {
 	language: 'Language',
 	nav: { home: 'Home', projects: 'Projects', blog: 'Blog', members: 'Members' },
 	home: {
-		featured: 'Featured projects',
+		phrase: ['We build what', 'we wish existed.'],
+		photos: { previous: 'Previous photo', next: 'Next photo', down: 'Scroll down' },
+		contents: 'Contents',
+		// Placeholder texts, to be replaced.
+		intro: [
+			{
+				id: 'about',
+				title: 'Who we are',
+				lead: 'A small group of university friends who build things together.',
+				text: 'Placeholder: a short paragraph about the group.'
+			},
+			{
+				id: 'mission',
+				title: 'Mission',
+				lead: 'Turn the ideas we talk about into things people can use.',
+				text: 'Placeholder: a short paragraph about how we work.'
+			},
+			{
+				id: 'vision',
+				title: 'Vision',
+				lead: 'A place where curious people learn by building.',
+				text: 'Placeholder: a short paragraph about where we want to go.'
+			}
+		],
 		allProjects: 'All projects',
 		latest: 'Latest posts',
 		allPosts: 'All posts'

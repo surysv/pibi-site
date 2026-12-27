@@ -41,7 +41,7 @@
 	<LangSwitcher {lang} />
 </header>
 
-<main id="content" tabindex="-1">
+<main id="content" class={{ full: page.route.id === '/[lang=lang]' }} tabindex="-1">
 	{@render children()}
 </main>
 
@@ -51,7 +51,7 @@
 	header {
 		position: sticky;
 		top: 0;
-		z-index: 1;
+		z-index: 10;
 		isolation: isolate;
 		display: flex;
 		align-items: stretch;
@@ -64,7 +64,7 @@
 	header :global(a) {
 		display: flex;
 		align-items: center;
-		min-height: 4.5rem;
+		height: 4.5rem;
 		padding-inline: 1.25rem;
 		color: inherit;
 		text-decoration: none;
@@ -84,7 +84,8 @@
 	/* Small screens: the sections get their own row. */
 	@media (max-width: 40rem) {
 		header {
-			position: static;
+			/* The first row scrolls away and the sections stay. */
+			top: calc(var(--bar-stuck) - var(--bar-full));
 			flex-wrap: wrap;
 			justify-content: space-between;
 			font-size: 1.125rem;
@@ -96,7 +97,7 @@
 		.sections a {
 			flex: 1 0 auto;
 			justify-content: center;
-			min-height: 3.25rem;
+			height: 3.25rem;
 			padding-inline: var(--space-s);
 		}
 	}
@@ -106,6 +107,11 @@
 		max-width: var(--page-width);
 		margin-inline: auto;
 		padding: var(--space-m);
+	}
+	/* The home page lays itself out from edge to edge. */
+	main.full {
+		max-width: none;
+		padding: 0;
 	}
 	main:focus {
 		outline: none;

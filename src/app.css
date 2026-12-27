@@ -23,7 +23,18 @@
 	--space-l: 2rem;
 	--space-xl: 4rem;
 	--page-width: 64rem;
+	--page-side: 1.25rem;
+	/* Height of the top bar: when a page opens, and what stays visible while scrolling */
+	--bar-full: 4.5rem;
+	--bar-stuck: 4.5rem;
 	--text-width: 42rem;
+}
+
+@media (max-width: 40rem) {
+	:root {
+		--bar-full: 7.75rem;
+		--bar-stuck: 3.25rem;
+	}
 }
 
 *,

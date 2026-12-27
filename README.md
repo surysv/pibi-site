@@ -25,10 +25,10 @@ npm run build    # static site in build/
 
 | Path | What |
 |---|---|
-| `src/content/` | Projects, posts and members |
+| `src/content/` | Projects, posts, members and home page photos |
 | `src/lib/i18n/` | Interface texts in each language |
 | `src/app.css` | Colours, fonts and spacing |
-| `src/lib/assets/logo.png` | Logo (currently a screenshot) |
+| `src/lib/assets/logo.png` | Logo (currently a screenshot, not shown anywhere yet) |
 | `src/lib/components/` | Reusable pieces such as cards |
 | `src/routes/` | Pages |
 
@@ -39,6 +39,8 @@ npm run build    # static site in build/
 **Project:** the same, in `src/content/projects/<slug>/`. `featured: true` shows it on the home page.
 
 **Member:** edit `src/content/members.ts`. Posts and projects refer to members by `id`.
+
+**Home page:** photos and their colours are in `src/content/home.ts`. The phrase and the texts below it are under `home` in `src/lib/i18n/en.ts` and `es.ts`.
 
 Each `.md` file starts with a `title` and a `summary`. The Markdown can also use Svelte components. All `meta.json` fields are described in `src/lib/types.ts`. The build stops with a clear message if a translation is missing or a member does not exist.
 

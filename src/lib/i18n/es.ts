@@ -6,7 +6,30 @@ export const es: Messages = {
 	language: 'Idioma',
 	nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog', members: 'Miembros' },
 	home: {
-		featured: 'Proyectos destacados',
+		phrase: ['Construimos lo que', 'queremos que exista.'],
+		photos: { previous: 'Foto anterior', next: 'Foto siguiente', down: 'Bajar' },
+		contents: 'Contenido',
+		// Textos de ejemplo, por reemplazar.
+		intro: [
+			{
+				id: 'about',
+				title: 'Quiénes somos',
+				lead: 'Un pequeño grupo de amigos de la universidad que construye cosas en equipo.',
+				text: 'Texto de ejemplo: un párrafo corto sobre el grupo.'
+			},
+			{
+				id: 'mission',
+				title: 'Misión',
+				lead: 'Convertir las ideas de las que hablamos en cosas que la gente pueda usar.',
+				text: 'Texto de ejemplo: un párrafo corto sobre cómo trabajamos.'
+			},
+			{
+				id: 'vision',
+				title: 'Visión',
+				lead: 'Un lugar donde la gente curiosa aprenda construyendo.',
+				text: 'Texto de ejemplo: un párrafo corto sobre hacia dónde queremos ir.'
+			}
+		],
 		allProjects: 'Todos los proyectos',
 		latest: 'Últimas entradas',
 		allPosts: 'Todas las entradas'
