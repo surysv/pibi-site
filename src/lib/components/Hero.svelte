@@ -7,11 +7,10 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import TintedPhoto from '#lib/components/TintedPhoto.svelte';
-	import type { Picture } from '@sveltejs/enhanced-img';
-	import type { PhotoColor } from '#lib/types.ts';
+	import type { Photo, PhotoColor } from '#lib/types.ts';
 
 	interface Props {
-		slides: { photo: Picture; color: PhotoColor }[];
+		slides: { photo: Photo; color: PhotoColor }[];
 		/** One string per line. */
 		phrase: string[];
 		labels: { previous: string; next: string; down: string };
@@ -46,7 +45,6 @@
 	/** One box per letter, and how many are selected so far. */
 	let letters: Box[] = $state([]);
 	let selected = $state(0);
-	let mounted = $state(false);
 
 	const wrap = (i: number) => (i + slides.length) % slides.length;
 	const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -56,6 +54,16 @@
 		const t = clamp((x - from) / (to - from));
 		return t * t * (3 - 2 * t);
 	};
+	/**
+	 * The photos that may load. One at a time, so that they do not compete: the first, the ones
+	 * at both sides of it, and then the rest.
+	 */
+	const wanted = $state(untrack(() => slides.map((_, i) => i === 0)));
+	function loadAnother() {
+		const next = [1, slides.length - 1, ...slides.keys()].find((i) => wanted[i] === false);
+		if (next !== undefined) wanted[next] = true;
+	}
+
 	const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const peeking = $derived(peek.step ? wrap(current + peek.step) : -1);
@@ -144,7 +152,6 @@
 			if (stopped) return;
 			untrack(measure);
 			untrack(follow);
-			mounted = true;
 			selected = calm() ? letters.length : 0;
 			timer = setInterval(() => {
 				if (selected < letters.length) selected++;
@@ -163,6 +170,7 @@
 		const size = peek.step === step ? peek.size : 0;
 		previous = current;
 		current = wrap(current + step);
+		wanted[current] = wanted[wrap(current + step)] = true;
 		peek = { step: 0, size: 0 };
 		if (calm()) return;
 		resting = performance.now() + WIPE_MS;
@@ -228,9 +236,10 @@
 					style:clip-path={i === peeking ? clip(peek.step, peek.size) : undefined}
 					bind:this={photos[i]}
 				>
-					<!-- The other photos wait until the first one has had its turn. -->
 					<TintedPhoto
-						photo={i === 0 || mounted ? slide.photo : undefined}
+						photo={slide.photo}
+						wait={!wanted[i]}
+						onready={loadAnother}
 						color={slide.color}
 						height="100svh"
 						priority={i === 0}

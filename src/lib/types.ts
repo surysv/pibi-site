@@ -37,6 +37,14 @@ export interface Question {
  */
 export type PhotoColor = 'blue' | 'red' | 'green' | 'pink';
 
+/** A photo that is ready to show: see TintedPhoto.svelte. */
+export interface Photo {
+	/** Copies in several sizes and formats. */
+	picture: Picture;
+	/** A copy of a few pixels, as text inside the page, to show while the real one loads. */
+	tiny: string;
+}
+
 /** One photo of the home page */
 export interface Slide {
 	/** Name of a file in src/lib/assets/home */
@@ -84,5 +92,5 @@ export type Entry<Meta> = Meta &
 		/** Reading time. */
 		minutes: number;
 	};
-export type Project = Entry<ProjectMeta> & { photo?: Picture };
+export type Project = Entry<ProjectMeta> & { photo?: Photo };
 export type Post = Entry<PostMeta>;

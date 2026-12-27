@@ -41,6 +41,7 @@
 | GitHub gives the site's address to the build; `https://pibi.dev` in `vite.config.ts` is only the default | Connecting the domain needs no change in the code; shared links, sitemap and robots file all use it |
 | Pages ask search engines not to list them (`listed` in `src/lib/site.ts`) | Until real content replaces the placeholders |
 | Images for shared links are drawn at build time (`src/lib/server/preview.ts`) with `sharp`, in the look of the site | Nothing to design by hand for each project or post. They use their own copy of the font, so they come out the same on any computer |
+| A blurred copy of each photo, 24 px wide, is inside the page (`TintedPhoto.svelte`), and home photos load one by one | The photo seems to be there from the start, and the next one is ready sooner |
 
 ## Open
 

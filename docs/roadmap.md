@@ -25,7 +25,7 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Search engines: sitemap, and tags that connect the English and Spanish versions of each page
   - [x] Buy the domain, `pibi.dev`
   - [ ] Set the domain in the repository (steps in [publishing.md](publishing.md)), then test a shared link
-  - [ ] Photos that feel faster: a tiny blurred copy inside the page while the real one loads, and the next photo loaded first
+  - [x] Photos that feel faster: a tiny blurred copy inside the page while the real one loads, and the next photo loaded first
   - [ ] Make "GitHub" in the bottom bar a link
   - [x] Automatic publishing on GitHub Pages, prepared
   - [ ] Check the published site: HTTPS, status 404 on missing pages, links

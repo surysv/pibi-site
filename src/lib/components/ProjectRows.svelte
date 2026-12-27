@@ -22,6 +22,9 @@
 	/** The slug of the open project: the first one to begin with. */
 	let open: string | null = $state(untrack(() => projects[0]?.slug ?? null));
 
+	/** Rows that the visitor has pointed at: their photo loads before they are opened. */
+	const pointed: Record<string, boolean> = $state({});
+
 	function toggle(event: MouseEvent, slug: string) {
 		open = open === slug ? null : slug;
 		hold(event.currentTarget as HTMLElement);
@@ -32,7 +35,12 @@
 	{#each projects as project, i (project.slug)}
 		<li class={{ open: open === project.slug }}>
 			<div class="photo">
-				<TintedPhoto photo={project.photo} color={project.color} height="40svh" lazy={i > 0} />
+				<TintedPhoto
+					photo={project.photo}
+					color={project.color}
+					height="40svh"
+					lazy={i > 0 && !pointed[project.slug]}
+				/>
 			</div>
 			<div class="column">
 				<h2>
@@ -40,6 +48,8 @@
 						aria-expanded={open === project.slug}
 						aria-controls="project-{project.slug}"
 						onclick={(event) => toggle(event, project.slug)}
+						onpointerenter={() => (pointed[project.slug] = true)}
+						onfocus={() => (pointed[project.slug] = true)}
 					>
 						<span class="name"><span>{project.title}</span></span>
 						<span class="status">{t.status[project.status]}</span>

@@ -70,6 +70,10 @@ const homePhotos: Files<Picture> = import.meta.glob('/src/lib/assets/home/*.{web
 	query: '?enhanced&w=640;1080;1600;2560&format=avif;webp',
 	import: 'default'
 });
+const tinyPhotos: Files<string> = import.meta.glob(
+	['/src/content/projects/*/photo.{webp,jpg,png}', '/src/lib/assets/home/*.{webp,jpg,png}'],
+	{ eager: true, query: '?w=24&format=webp&quality=50&inline', import: 'default' }
+);
 
 const projects: Project[] = load<ProjectMeta>(
 	'projects',
@@ -87,7 +91,7 @@ const projects: Project[] = load<ProjectMeta>(
 		throw new Error(`${dir}/meta.json needs a "color": ${photoColors.join(', ')}`);
 	}
 	const photo = Object.keys(photos).find((path) => path.startsWith(`${dir}/`));
-	return { ...project, photo: photo ? photos[photo] : undefined };
+	return { ...project, photo: photo ? { picture: photos[photo], tiny: tinyPhotos[photo] } : undefined };
 });
 
 const posts = load<PostMeta>(
@@ -107,9 +111,10 @@ export const getProjects = (lang: Lang) => projects.filter((p) => p.lang === lan
 export const getPosts = (lang: Lang) => posts.filter((p) => p.lang === lang);
 export const getSlides = () =>
 	slides.map(({ photo, color }) => {
-		const picture = homePhotos[`/src/lib/assets/home/${photo}`];
+		const path = `/src/lib/assets/home/${photo}`;
+		const picture = homePhotos[path];
 		if (!picture) throw new Error(`src/content/home.ts names a missing photo: ${photo}`);
-		return { photo: picture, color };
+		return { photo: { picture, tiny: tinyPhotos[path] }, color };
 	});
 /** Where its original photo is, from the root of the project. */
 export const getProjectPhotoPath = (slug: string) =>
