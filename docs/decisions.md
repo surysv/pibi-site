@@ -49,7 +49,6 @@
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - About page: the real sentence and answers
 - Address of the Minecraft server's website
-- Domain: very probably `pibi.dev`, not bought yet; how to connect it is in [publishing.md](publishing.md)
 - Member photos or avatars
 - Contact method
 - GitHub address for the bottom bar

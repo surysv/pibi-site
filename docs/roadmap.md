@@ -23,11 +23,14 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
   - [x] Link previews: an image and a title when someone shares a page
   - [x] Search engines: sitemap, and tags that connect the English and Spanish versions of each page
-  - [ ] Buy the domain (very probably `pibi.dev`), and test a shared link once the site is online
+  - [x] Buy the domain, `pibi.dev`
+  - [ ] Set the domain in the repository (steps in [publishing.md](publishing.md)), then test a shared link
+  - [ ] Photos that feel faster: a tiny blurred copy inside the page while the real one loads, and the next photo loaded first
+  - [ ] Make "GitHub" in the bottom bar a link
   - [x] Automatic publishing on GitHub Pages, prepared
   - [ ] Check the published site: HTTPS, status 404 on missing pages, links
   - [ ] Test in Firefox, Safari and real phones, and with a screen reader; the negative effect is the riskiest part
-  - [ ] Real content instead of placeholders (written by the user), then set `listed` to `true` in `src/lib/site.ts`
+  - [ ] Real content instead of placeholders (written by the user): projects, posts, members, home photos and texts, About, contact, address of the Minecraft server's website, then set `listed` to `true` in `src/lib/site.ts`
 - [ ] **7. Soon after launch:**
   - [x] Automatic type check and build on every push
   - [ ] A few automatic browser tests
