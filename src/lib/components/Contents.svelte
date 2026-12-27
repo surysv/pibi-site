@@ -20,8 +20,13 @@
 	/** Avoids sliding in from the corner when the page opens. */
 	let ready = $state(false);
 
+	/** A clicked section stays marked until the reader scrolls, even if it cannot reach the top. */
+	let chosen = false;
+	const release = () => (chosen = false);
+
 	function follow() {
-		const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+		if (chosen) return;
+		const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
 		const passed = sections.filter(({ id }) => {
 			const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
 			return top < innerHeight * 0.3;
@@ -55,6 +60,10 @@
 </script>
 
 <svelte:window
+	onwheel={release}
+	ontouchmove={release}
+	onpointerdown={release}
+	onkeydown={release}
 	onscroll={follow}
 	onresize={() => {
 		follow();
@@ -73,6 +82,10 @@
 		<a
 			href="#{section.id}"
 			aria-current={i === current ? 'location' : undefined}
+			onclick={() => {
+				current = i;
+				chosen = true;
+			}}
 			bind:this={links[i]}>{section.title}</a
 		>
 	{/each}

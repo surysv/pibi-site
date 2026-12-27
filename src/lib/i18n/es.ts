@@ -34,6 +34,8 @@ export const es: Messages = {
 		latest: 'Últimas entradas',
 		allPosts: 'Todas las entradas'
 	},
+	blogIntro: 'Lo que aprendemos construyendo.',
+	months: 'Meses',
 	projectsIntro: 'Cosas que hemos construido y cosas que seguimos construyendo.',
 	project: {
 		more: 'Leer más',

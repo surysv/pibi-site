@@ -26,6 +26,16 @@ export function pickLang(preferences: readonly string[]): Lang {
 	return preferences.map((p) => p.toLowerCase().split('-')[0]).find(isLang) ?? defaultLang;
 }
 
+/** "December 2026", "Diciembre de 2026" */
+export function formatMonth(date: string, lang: Lang): string {
+	const month = new Intl.DateTimeFormat(lang, {
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC'
+	}).format(new Date(date));
+	return month[0].toUpperCase() + month.slice(1);
+}
+
 export function formatDate(date: string, lang: Lang): string {
 	return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
 		new Date(date)

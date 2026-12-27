@@ -77,7 +77,7 @@ The same idea, in `src/content/posts/<address>/`, with `meta.json`, `en.md` and 
 }
 ```
 
-The three newest posts show on the home page.
+The blog page groups posts by month, newest first, and shows the summary under each title. The three newest posts also show on the home page.
 
 ### What you can use in the text
 
@@ -140,6 +140,6 @@ To make a photo lighter, convert it to WebP: `magick photo.jpg -resize 1920x -qu
 |---|---|
 | Large phrase on the home page | `home.phrase`, one entry per line |
 | Who we are, mission and vision | `home.intro` |
-| Sentence above the projects | `projectsIntro` |
+| Sentences above the projects and the blog | `projectsIntro` and `blogIntro` |
 | About page and contact | `about` |
 | Short description for search engines | `tagline` |

@@ -32,6 +32,8 @@ export const en = {
 		latest: 'Latest posts',
 		allPosts: 'All posts'
 	},
+	blogIntro: 'What we learn while building.',
+	months: 'Months',
 	projectsIntro: 'Things we have built, and things we are still building.',
 	project: {
 		more: 'Read more',

@@ -28,6 +28,8 @@
 | Projects open in place as wide photos (`ProjectRows.svelte`) | Chosen from two rounds of drafts |
 | Every project keeps a page here, and gets a button to its own website if it has one | Provisional; the page tells recruiters what we did, whatever the other website is about |
 | Photos go from edge to edge, text stays in a column | Keeps the home and projects pages consistent on large monitors |
+| Blog posts are grouped by month (`blog/+page.svelte`) | Chosen from six drafts |
+| No Members page: it becomes part of About (to do) | A page only with faces is too much for a small group that is not public |
 
 ## Open
 
@@ -35,6 +37,7 @@
 - Final logo file (SVG preferred); `logo_example.png` is a screenshot
 - Home page: the real photos, phrase and texts; whether photos also change by themselves
 - Heading font: the current sans, or a heavy slab like the logo's lettering
+- About page: which draft (`drafts/about.html`)
 - Address of the Minecraft server's website
 - Domain
 - Member photos or avatars
