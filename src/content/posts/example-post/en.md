@@ -7,7 +7,7 @@ This first paragraph is normal text. A blank line starts a new paragraph.
 
 You can write **bold**, _italic_, `code` and [a link](https://example.com). Links to this site start with the language: [our projects](/en/projects/).
 
-## A section
+## Text and lists
 
 - A list item
 - Another one
@@ -19,9 +19,15 @@ You can write **bold**, _italic_, `code` and [a link](https://example.com). Link
 
 ### A smaller section
 
+It has one more `#`, and it does not show in the contents list.
+
+## Images
+
 Images sit in the same folder as this text:
 
 ![A computer board seen up close](./board.webp)
+
+## Code and tables
 
 Code goes between three backticks, with the name of the language:
 

@@ -2,16 +2,21 @@
  * Reads everything in src/content. Mistakes such as a missing translation
  * or an unknown member stop the build with a message naming the file.
  */
+import type { DocumentText } from 'mdsvex';
 import { members } from '../../content/members.ts';
 import { langs, type Lang } from '#lib/i18n/index.ts';
 import type { Entry, Member, PhotoColor, PostMeta, Project, ProjectMeta, Text } from '#lib/types.ts';
 
 type Files<T> = Record<string, T>;
 
+/** A calm pace; most adults read a little faster. */
+const wordsPerMinute = 200;
+
 function load<Meta extends { date: string }>(
 	folder: string,
 	metas: Files<Meta>,
 	texts: Files<Partial<Text> | undefined>,
+	bodies: Files<DocumentText>,
 	memberIds: (meta: Meta) => string[]
 ): Entry<Meta>[] {
 	const root = `/src/content/${folder}`;
@@ -37,7 +42,13 @@ function load<Meta extends { date: string }>(
 				if (!title || !summary) {
 					throw new Error(`${dir}/${lang}.md must exist and have a title and a summary`);
 				}
-				return { ...meta, title, summary, slug, lang };
+				const body = bodies[`${dir}/${lang}.md`];
+				const sections = body.sections.flatMap(({ id, heading, depth }) =>
+					id && depth === 2 ? [{ id, title: heading }] : []
+				);
+				const words = body.text.split(/\s+/).filter(Boolean).length;
+				const minutes = Math.max(1, Math.round(words / wordsPerMinute));
+				return { ...meta, title, summary, slug, lang, sections, minutes };
 			});
 		})
 		.sort((a, b) => b.date.localeCompare(a.date));
@@ -58,6 +69,7 @@ const projects: Project[] = load<ProjectMeta>(
 		query: '?metadata',
 		import: 'metadata'
 	}),
+	import.meta.glob('/src/content/projects/*/*.md', { eager: true, query: '?text', import: 'default' }),
 	(meta) => meta.members ?? []
 ).map((project) => {
 	const dir = `/src/content/projects/${project.slug}`;
@@ -76,6 +88,7 @@ const posts = load<PostMeta>(
 		query: '?metadata',
 		import: 'metadata'
 	}),
+	import.meta.glob('/src/content/posts/*/*.md', { eager: true, query: '?text', import: 'default' }),
 	(meta) => [meta.author]
 );
 
@@ -84,3 +97,9 @@ export const getProjects = (lang: Lang) => projects.filter((p) => p.lang === lan
 export const getPosts = (lang: Lang) => posts.filter((p) => p.lang === lang);
 export const getMembers = (): Member[] => members;
 export const getMember = (id: string) => members.find((m) => m.id === id);
+
+/** The one after this in the list, or the first after the last. Undefined if there is no other. */
+export function getNext<T extends { slug: string; title: string }>(list: T[], slug: string) {
+	const next = list[(list.findIndex((entry) => entry.slug === slug) + 1) % list.length];
+	return next.slug === slug ? undefined : { slug: next.slug, title: next.title };
+}

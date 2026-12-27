@@ -14,12 +14,12 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Projects page, first version
   - [x] Blog page, first version
   - [x] About page, first version; it replaces Members
-  - [ ] Design of the project and post pages
+  - [x] Design of the project and post pages
 - [ ] **6. Ready for launch**, in this order:
   - [x] 404 page with a small game
   - [x] Font included in the site
   - [ ] Push the code to GitHub (the user will do it soon)
-  - [ ] Design of the project and post pages (same item as in step 5)
+  - [x] Design of the project and post pages (same item as in step 5)
   - [ ] Image optimization: smaller copies for phones, and sizes known in advance so that text does not jump
   - [ ] Link previews: an image and a title when someone shares a page (needs the domain)
   - [ ] Search engines: sitemap, and tags that connect the English and Spanish versions of each page (needs the domain)

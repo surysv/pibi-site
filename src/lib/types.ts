@@ -73,6 +73,14 @@ export interface Text {
 }
 
 /** One project or post, in one language. */
-export type Entry<Meta> = Meta & Text & { slug: string; lang: Lang };
+export type Entry<Meta> = Meta &
+	Text & {
+		slug: string;
+		lang: Lang;
+		/** Its "##" headings. */
+		sections: { id: string; title: string }[];
+		/** Reading time. */
+		minutes: number;
+	};
 export type Project = Entry<ProjectMeta> & { photo?: string };
 export type Post = Entry<PostMeta>;

@@ -41,10 +41,16 @@ export const es: Messages = {
 		more: 'Leer más',
 		website: 'Visitar su web',
 		status: { active: 'Activo', finished: 'Terminado', paused: 'En pausa' },
+		statusLabel: 'Estado',
 		builtBy: 'Hecho por',
-		links: 'Enlaces'
+		next: 'Siguiente proyecto'
 	},
-	post: { by: 'Por' },
+	post: {
+		writtenBy: 'Escrito por',
+		date: 'Fecha',
+		readingTime: 'Tiempo de lectura',
+		next: 'Siguiente entrada'
+	},
 	about: {
 		title: 'Sobre nosotros',
 		sentence: [

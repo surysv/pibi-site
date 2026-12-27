@@ -5,7 +5,14 @@
 
 	let { children, params }: LayoutProps = $props();
 	/** These pages lay themselves out, from edge to edge. */
-	const fullWidth = ['/[lang=lang]', '/[lang=lang]/projects', '/[lang=lang]/blog', '/[lang=lang]/about'];
+	const fullWidth = [
+		'/[lang=lang]',
+		'/[lang=lang]/projects',
+		'/[lang=lang]/projects/[slug]',
+		'/[lang=lang]/blog',
+		'/[lang=lang]/blog/[slug]',
+		'/[lang=lang]/about'
+	];
 </script>
 
 <Frame lang={params.lang} full={fullWidth.includes(page.route.id ?? '')}>

@@ -36,6 +36,15 @@ export function formatMonth(date: string, lang: Lang): string {
 	return month[0].toUpperCase() + month.slice(1);
 }
 
+/** "4 minutes", "4 minutos" */
+export function formatMinutes(minutes: number, lang: Lang): string {
+	return new Intl.NumberFormat(lang, {
+		style: 'unit',
+		unit: 'minute',
+		unitDisplay: 'long'
+	}).format(minutes);
+}
+
 export function formatDate(date: string, lang: Lang): string {
 	return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(
 		new Date(date)

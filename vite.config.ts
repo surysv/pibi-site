@@ -5,7 +5,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		mdsvex({ extensions: ['.md'] }),
+		// Headings get an id, so that the contents list can link to them.
+		mdsvex({ extensions: ['.md'], heading_ids: true }),
 		sveltekit({
 			compilerOptions: {
 				runes: ({ filename }) =>

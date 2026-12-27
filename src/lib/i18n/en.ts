@@ -41,10 +41,16 @@ export const en = {
 		more: 'Read more',
 		website: 'Visit its website',
 		status: { active: 'Active', finished: 'Finished', paused: 'Paused' },
+		statusLabel: 'Status',
 		builtBy: 'Built by',
-		links: 'Links'
+		next: 'Next project'
 	},
-	post: { by: 'By' },
+	post: {
+		writtenBy: 'Written by',
+		date: 'Date',
+		readingTime: 'Reading time',
+		next: 'Next post'
+	},
 	about: {
 		title: 'About',
 		sentence: [

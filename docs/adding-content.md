@@ -51,7 +51,7 @@ my-project/
 | `members` | yes | Who built it, using the `id` of each one in `members.ts` |
 | `featured` | no | `true` also shows it on the home page |
 | `website` | no | Address of the project's own website. Adds the "Visit its website" button |
-| `links` | no | Other links, shown on the project's page |
+| `links` | no | Other links, shown at the side of the project's page |
 | `tags` | no | Not shown anywhere yet |
 
 `en.md`, and the same in Spanish in `es.md`:
@@ -65,7 +65,7 @@ summary: One or two sentences. They show when the project is opened in the list.
 The full text, for the project's own page ("Read more").
 ```
 
-**Photo:** at least 1920 px wide. It is shown as a wide band, so keep the subject near the middle. Its colours do not matter, because it is shown in the single colour you choose. Without a photo, only the colour shows.
+**Photo:** at least 1920 px wide. It is shown as a wide band, so keep the subject near the middle. It also opens the project's own page. Its colours do not matter, because it is shown in the single colour you choose; photos inside the text keep theirs. Without a photo, only the colour shows.
 
 **To remove a project,** delete its folder.
 
@@ -95,6 +95,8 @@ This works in posts and in project pages:
 
 ![Description of the image](./picture.webp)
 ```
+
+Each `##` heading of a post becomes an entry of the contents list at its side, when there are at least two. Smaller headings, with `###`, do not. The reading time is calculated from the number of words.
 
 Put images in the same folder as the text, and start their path with `./`. Always describe them, for people who cannot see them.
 
