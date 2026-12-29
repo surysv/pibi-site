@@ -45,11 +45,14 @@ export interface Photo {
 	tiny: string;
 }
 
-/** One photo of the home page */
-export interface Slide {
-	/** Name of a file in src/lib/assets/home */
-	photo: string;
-	color: PhotoColor;
+/** One slide of the home page */
+export interface Highlight {
+	/** A project or a post, by the name of its folder. */
+	show: `projects/${string}` | `blog/${string}`;
+	/** Name of a file in src/lib/assets/home. Without it, projects show their own photo. */
+	photo?: string;
+	/** Without it, projects use their own colour, and posts use blue. */
+	color?: PhotoColor;
 }
 
 /** src/content/projects/<slug>/meta.json */
@@ -60,8 +63,6 @@ export interface ProjectMeta {
 	color: PhotoColor;
 	/** Address of the project's own website, if it has one. */
 	website?: string;
-	/** Shown on the home page. */
-	featured?: boolean;
 	/** Member ids. */
 	members: string[];
 	tags?: string[];

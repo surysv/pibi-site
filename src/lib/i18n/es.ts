@@ -6,29 +6,9 @@ export const es: Messages = {
 	language: 'Idioma',
 	nav: { home: 'Inicio', projects: 'Proyectos', blog: 'Blog', about: 'Nosotros' },
 	home: {
-		phrase: ['Poco sueño', 'y muchas ganas.'],
-		photos: { previous: 'Foto anterior', next: 'Foto siguiente', down: 'Bajar' },
+		highlights: { title: 'Destacados', previous: 'Anterior', next: 'Siguiente' },
+		kinds: { projects: 'Proyecto', blog: 'Entrada' },
 		contents: 'Contenido',
-		intro: [
-			{
-				id: 'about',
-				title: 'Quiénes somos',
-				lead: 'Qué buena pregunta.',
-				text: 'No lo sabemos ni nosotros. PIBI.'
-			},
-			{
-				id: 'mission',
-				title: 'Misión',
-				lead: 'Catalizar la transformación exponencial del ecosistema global mediante soluciones disruptivas, human-centric y AI-ready.',
-				text: 'Es decir, construir cosas que nos gusten.'
-			},
-			{
-				id: 'vision',
-				title: 'Visión',
-				lead: 'Ser el referente mundial en paradigmas que todavía no existen, para clientes que tampoco.',
-				text: 'Es decir, pasar el rato.'
-			}
-		],
 		allProjects: 'Todos los proyectos',
 		latest: 'Últimas entradas',
 		allPosts: 'Todas las entradas'

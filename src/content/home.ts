@@ -1,12 +1,16 @@
-import type { Slide } from '#lib/types.ts';
+import type { Highlight } from '#lib/types.ts';
 
-// PLACEHOLDERS: replace with real photos from src/lib/assets/home/, 2560 px wide if possible.
-// They are shown in a single colour, so any photo fits. Avoid yellow: the text over it is hard to read.
-export const slides: Slide[] = [
-	{ photo: 'headphones.webp', color: 'blue' },
-	{ photo: 'garage.webp', color: 'red' },
-	{ photo: 'board.webp', color: 'green' },
-	{ photo: 'coder.webp', color: 'pink' },
-	{ photo: 'tools.webp', color: 'blue' },
-	{ photo: 'network.webp', color: 'red' }
+/**
+ * The slideshow of the home page, in this order. Each line shows a project or a post, by the name
+ * of its folder; the title, the summary and the links come from there.
+ *
+ * Projects use their own photo and colour. Posts have none, so give them here a `photo` from
+ * src/lib/assets/home/ and a `color`: blue, red, green or pink. Both also work for projects, to
+ * show something else.
+ */
+export const highlights: Highlight[] = [
+	{ show: 'projects/minecraft-server' },
+	{ show: 'projects/example-with-website' },
+	{ show: 'blog/example-post', photo: 'headphones.webp', color: 'blue' },
+	{ show: 'projects/another-example' }
 ];

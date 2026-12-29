@@ -21,8 +21,10 @@
 | Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
 | Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
 | Bottom bar matches the top bar and links to About, Contact and GitHub | Contact is one of the questions of the About page |
-| Home page opens with full-screen photos, and the selection grows into the white page (`Hero.svelte`) | Chosen from three rounds of drafts; it turns the logo's idea into the scroll |
-| Each photo is shown in one brand colour, set in `src/content/home.ts` | Gives the logo's exact colour pairs and makes unrelated photos look like a set |
+| Home page opens with a slideshow of chosen projects and posts (`Highlights.svelte`), and scrolls like any other page | Replaces the large phrase whose selection grew into the white page: showing the work is more useful |
+| What the slideshow shows is a list in `src/content/home.ts`; texts and photos come from each project or post | Easy to change, and nothing is written twice |
+| No mission, vision or text about us on the home page for now | The user's choice; simpler. Ideas for later are in the [roadmap](roadmap.md) |
+| Each photo is shown in one brand colour, set in its `meta.json` or in `src/content/home.ts` | Gives the logo's exact colour pairs and makes unrelated photos look like a set |
 | Contents list with a yellow marker that slides between sections (`Contents.svelte`) | High contrast and simple, with some movement |
 | The visitor changes the photos: click, swipe or keyboard | Provisional; nobody loses a photo halfway through |
 | No page transitions | A page-tall cursor typing over the page was tested and rejected |
@@ -47,7 +49,7 @@
 
 - Visual direction: mood, typography, layout
 - An SVG of the logo would stay sharp at any size; the current file is 1280 × 720 pixels
-- Home page: the real photos; whether photos also change by themselves
+- Home page: which projects and posts to show; whether the slides also change by themselves
 - About page: what the name means, and the members' roles and introductions
 - Address of the Minecraft server's website
 - Member photos or avatars

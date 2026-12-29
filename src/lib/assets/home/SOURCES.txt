@@ -1,4 +1,4 @@
-Placeholder photos, all CC0 (free to use), found through Openverse.
+Placeholder photos, here and in the example projects, all CC0 (free to use), found through Openverse.
 
 coder.webp | Programmer writing code laptop, location | None | cc0 | https://www.rawpixel.com/image/6113542/photo-image-public-domain-logo-laptop
 board.webp | Technology Motherboard | Lenharth Systems | cc0 | https://stocksnap.io/photo/technology-motherboard-PUWNNLCU1C

@@ -1,8 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { messages } from '#lib/i18n/index.ts';
-import { getPosts, getProjects, getProjectPhotoPath } from '#lib/server/content.ts';
+import { getHighlights, getPosts, getProjects, getProjectPhotoPath } from '#lib/server/content.ts';
 import { drawPreview } from '#lib/server/preview.ts';
-import { slides } from '../../../../../content/home.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -26,8 +25,8 @@ function describe({ lang, kind, slug }: Parameters<RequestHandler>[0]['params'])
 		if (post) return { title: post.title, color: 'blue' as const };
 	}
 	if (kind === 'pages' && slug === 'home') {
-		const [{ photo, color }] = slides;
-		return { title: t.home.phrase.join(' '), color, photo: `src/lib/assets/home/${photo}` };
+		const first = getHighlights(lang).at(0);
+		return { title: t.tagline, color: first?.color ?? 'blue', photo: first?.file };
 	}
 	error(404);
 }

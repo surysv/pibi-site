@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ContentsLayout from '#lib/components/ContentsLayout.svelte';
-	import Hero from '#lib/components/Hero.svelte';
+	import Highlights from '#lib/components/Highlights.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import RowList from '#lib/components/RowList.svelte';
 	import { href } from '#lib/href.ts';
@@ -12,10 +12,16 @@
 	const t = $derived(messages[lang]);
 
 	const sections = $derived([
-		...t.home.intro.map(({ id, title }) => ({ id, title })),
 		{ id: 'projects', title: t.nav.projects },
 		{ id: 'posts', title: t.home.latest }
 	]);
+	const slides = $derived(
+		data.highlights.map(({ kind, slug, ...slide }) => ({
+			...slide,
+			href: href(lang, kind, slug),
+			label: t.home.kinds[kind]
+		}))
+	);
 	const projects = $derived(
 		data.projects.map((project) => ({
 			href: href(lang, 'projects', project.slug),
@@ -34,17 +40,13 @@
 
 <PageMeta description={t.tagline} />
 
-<Hero slides={data.slides} phrase={t.home.phrase} labels={t.home.photos} target="#{sections[0].id}" />
+<h1>PIBI</h1>
+<Highlights
+	{slides}
+	labels={{ ...t.home.highlights, more: t.project.more, website: t.project.website }}
+/>
 
 <ContentsLayout label={t.home.contents} {sections}>
-	{#each t.home.intro as part (part.id)}
-		<section id={part.id}>
-			<h2>{part.title}</h2>
-			<p class="lead">{part.lead}</p>
-			<p class="text">{part.text}</p>
-		</section>
-	{/each}
-
 	<section id="projects">
 		<h2>{t.nav.projects}</h2>
 		<RowList rows={projects} large />
@@ -59,16 +61,13 @@
 </ContentsLayout>
 
 <style>
-	.lead {
+	/* Only for screen readers and search engines: the name is already in the top bar. */
+	h1 {
+		position: absolute;
+		clip-path: inset(50%);
+		width: 1px;
+		height: 1px;
 		margin: 0;
-		font-size: clamp(1.75rem, 3.6vw, 3.25rem);
-		font-weight: 800;
-		line-height: 1.18;
-		letter-spacing: -0.025em;
-	}
-	.text {
-		max-width: 36rem;
-		margin: 1.5rem 0 0;
-		font-size: 1.25rem;
+		overflow: hidden;
 	}
 </style>

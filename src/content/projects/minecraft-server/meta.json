@@ -2,7 +2,6 @@
 	"date": "2026-12-03",
 	"status": "active",
 	"color": "green",
-	"featured": true,
 	"members": ["pablo", "patas", "sury"],
 	"tags": ["example"],
 	"links": []

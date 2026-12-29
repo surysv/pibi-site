@@ -6,29 +6,9 @@ export const en = {
 	language: 'Language',
 	nav: { home: 'Home', projects: 'Projects', blog: 'Blog', about: 'About' },
 	home: {
-		phrase: ['Little sleep', 'and pure enthusiasm.'],
-		photos: { previous: 'Previous photo', next: 'Next photo', down: 'Scroll down' },
+		highlights: { title: 'Highlights', previous: 'Previous', next: 'Next' },
+		kinds: { projects: 'Project', blog: 'Post' },
 		contents: 'Contents',
-		intro: [
-			{
-				id: 'about',
-				title: 'Who we are',
-				lead: 'Great question.',
-				text: "We don't know either. PIBI."
-			},
-			{
-				id: 'mission',
-				title: 'Mission',
-				lead: 'To catalyze the exponential transformation of the global ecosystem through disruptive, human-centric, AI-ready solutions.',
-				text: 'In other words, building stuff we like.'
-			},
-			{
-				id: 'vision',
-				title: 'Vision',
-				lead: "To be the global benchmark in paradigms that don't exist yet, for clients who don't either.",
-				text: 'In other words, hanging out.'
-			}
-		],
 		allProjects: 'All projects',
 		latest: 'Latest posts',
 		allPosts: 'All posts'

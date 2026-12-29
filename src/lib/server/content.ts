@@ -4,7 +4,7 @@
  */
 import type { DocumentText } from 'mdsvex';
 import type { Picture } from '@sveltejs/enhanced-img';
-import { slides } from '../../content/home.ts';
+import { highlights } from '../../content/home.ts';
 import { members } from '../../content/members.ts';
 import { langs, type Lang } from '#lib/i18n/index.ts';
 import type { Entry, Member, PhotoColor, PostMeta, Project, ProjectMeta, Text } from '#lib/types.ts';
@@ -109,12 +109,29 @@ const posts = load<PostMeta>(
 /** Newest first. */
 export const getProjects = (lang: Lang) => projects.filter((p) => p.lang === lang);
 export const getPosts = (lang: Lang) => posts.filter((p) => p.lang === lang);
-export const getSlides = () =>
-	slides.map(({ photo, color }) => {
+/** The slideshow of the home page, with what each slide needs from its project or post. */
+export const getHighlights = (lang: Lang) =>
+	highlights.map(({ show, photo, color }) => {
+		const [kind, slug] = show.split('/') as ['projects' | 'blog', string];
+		const project = getProjects(lang).find((p) => kind === 'projects' && p.slug === slug);
+		const entry = project ?? getPosts(lang).find((p) => kind === 'blog' && p.slug === slug);
+		if (!entry) throw new Error(`src/content/home.ts shows something that does not exist: ${show}`);
+
 		const path = `/src/lib/assets/home/${photo}`;
-		const picture = homePhotos[path];
-		if (!picture) throw new Error(`src/content/home.ts names a missing photo: ${photo}`);
-		return { photo: { picture, tiny: tinyPhotos[path] }, color };
+		if (photo && !homePhotos[path]) {
+			throw new Error(`src/content/home.ts names a missing photo: ${photo}`);
+		}
+		return {
+			kind,
+			slug,
+			title: entry.title,
+			summary: entry.summary,
+			website: project?.website,
+			color: color ?? project?.color ?? 'blue',
+			photo: photo ? { picture: homePhotos[path], tiny: tinyPhotos[path] } : project?.photo,
+			/** The original, from the root of the project. */
+			file: photo ? path.slice(1) : project && getProjectPhotoPath(slug)
+		};
 	});
 /** Where its original photo is, from the root of the project. */
 export const getProjectPhotoPath = (slug: string) =>

@@ -10,7 +10,7 @@ Keep `npm run dev` running to see your changes as you save. Before you commit, r
 | [Write a post](#write-a-post) | `src/content/posts/` |
 | [Add or edit a member](#add-or-edit-a-member) | `src/content/members.ts` |
 | [Change the About page](#change-the-about-page) | `about` in `src/lib/i18n/en.ts` and `es.ts` |
-| [Change the home page photos](#change-the-home-page-photos) | `src/content/home.ts` |
+| [Choose what the home page shows](#choose-what-the-home-page-shows) | `src/content/home.ts` |
 | [Change other texts](#change-other-texts) | `src/lib/i18n/en.ts` and `es.ts` |
 | Change colours, fonts or spacing | the top of `src/app.css` |
 
@@ -36,7 +36,6 @@ my-project/
 	"date": "2026-12-31",
 	"status": "active",
 	"color": "green",
-	"featured": true,
 	"members": ["pablo", "patas"],
 	"website": "https://example.com",
 	"links": [{ "label": "GitHub", "url": "https://github.com/example" }]
@@ -49,7 +48,6 @@ my-project/
 | `status` | yes | `active`, `finished` or `paused` |
 | `color` | yes | Colour of the photo: `blue`, `red`, `green` or `pink` |
 | `members` | yes | Who built it, using the `id` of each one in `members.ts` |
-| `featured` | no | `true` also shows it on the home page |
 | `website` | no | Address of the project's own website. Adds the "Visit its website" button |
 | `links` | no | Other links, shown at the side of the project's page |
 | `tags` | no | Not shown anywhere yet |
@@ -141,16 +139,23 @@ The colours are given in turn. Keep the sentence short, so that it fits on one s
 
 **The questions** are in `about.questions`. Email addresses in the answers become links. To add one, copy another and give it a new `id`, the same in both languages. Do not change the `id` of `contact`, because other pages link to it.
 
-## Change the home page photos
+## Choose what the home page shows
 
-1. Put the photos in `src/lib/assets/home/`.
-2. In `src/content/home.ts`, add the name of each file and its colour:
+The slideshow is the list in `src/content/home.ts`. Each line shows a project or a post, by the name of its folder, in this order:
 
 ```ts
-export const slides: Slide[] = [{ photo: 'party.jpg', color: 'blue' }];
+export const highlights: Highlight[] = [
+	{ show: 'projects/minecraft-server' },
+	{ show: 'blog/my-post', photo: 'party.jpg', color: 'red' }
+];
 ```
 
-They appear in this order. Five or six is a good number.
+- **Add, remove or reorder** slides by editing the lines. Three to five is a good number.
+- **The title, the summary and the links** come from the project or post, in both languages. The "Visit its website" button appears if the project has a `website`.
+- **Projects** use their own photo and colour. **Posts** have no photo, so put one in `src/lib/assets/home/` and name it here, with a `color`: `blue`, `red`, `green` or `pink`. Without a photo, the slide is a plain colour.
+- `photo` and `color` also work for a project, to show something different from its page.
+
+Below the slideshow, "Projects" and "Latest posts" always show the three newest ones.
 
 ## Photos: what the site does for you
 
@@ -162,7 +167,7 @@ The repository keeps the originals, so avoid files over about 5 MB.
 
 ## Images for shared links
 
-When someone shares a page, for example on WhatsApp or Discord, an image with its title appears. The build draws it: projects use their photo and colour, posts use blue, and the other pages use the first home photo with the large phrase. There is nothing to add. Very long titles come out smaller, so short ones look best.
+When someone shares a page, for example on WhatsApp or Discord, an image with its title appears. The build draws it: projects use their photo and colour, posts use blue, and the other pages use the first slide of the home page with the `tagline`. There is nothing to add. Very long titles come out smaller, so short ones look best.
 
 To see one while `npm run dev` is running, open `/previews/en/projects/my-project.jpg` or `/previews/en/blog/my-post.jpg`.
 
@@ -172,8 +177,6 @@ To see one while `npm run dev` is running, open `/previews/en/projects/my-projec
 
 | Text | Where |
 |---|---|
-| Large phrase on the home page | `home.phrase`, one entry per line |
-| Who we are, mission and vision | `home.intro` |
 | Sentences above the projects and the blog | `projectsIntro` and `blogIntro` |
 | 404 page and its game | `error` |
 | Short description for search engines | `tagline` |
