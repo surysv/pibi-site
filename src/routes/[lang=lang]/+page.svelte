@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ContentsLayout from '#lib/components/ContentsLayout.svelte';
 	import Highlights from '#lib/components/Highlights.svelte';
+	import LoadingScreen from '#lib/components/LoadingScreen.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import RowList from '#lib/components/RowList.svelte';
 	import { href } from '#lib/href.ts';
@@ -40,6 +41,7 @@
 
 <PageMeta description={t.tagline} />
 
+<LoadingScreen intro />
 <h1>PIBI</h1>
 <Highlights
 	{slides}

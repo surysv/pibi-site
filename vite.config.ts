@@ -55,6 +55,9 @@ export default defineConfig({
 			paths: { origin: SITE_ORIGIN, base: SITE_BASE as '' | `/${string}` },
 			// Every page is prerendered into `build/`. The server shows 404.html for unknown URLs.
 			adapter: adapter({ fallback: '404.html' }),
+			// Small styles go inside the page, so that the loading screen (src/routes/+page.svelte)
+			// appears without waiting for any other file.
+			inlineStyleThreshold: 4096,
 			// Every other page is found by following links from these.
 			prerender: { entries: ['*', '/en/', '/es/'] }
 		})

@@ -28,6 +28,7 @@ Small steps, each leaving a working site. Check in between steps.
   - [x] Set the domain in the repository (steps in [publishing.md](publishing.md))
   - [ ] Test a shared link
   - [x] Photos that feel faster: a tiny blurred copy inside the page while the real one loads, and the next photo loaded first
+  - [x] Loading screen at `/`, with the logo, while the visitor is sent to their language
   - [ ] Make "GitHub" in the bottom bar a link
   - [x] Automatic publishing on GitHub Pages, prepared
   - [ ] Check the published site: HTTPS, status 404 on missing pages, links

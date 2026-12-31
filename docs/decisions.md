@@ -44,6 +44,8 @@
 | Pages ask search engines not to list them (`listed` in `src/lib/site.ts`) | Until real content replaces the placeholders |
 | Images for shared links are drawn at build time (`src/lib/server/preview.ts`) with `sharp`, in the look of the site | Nothing to design by hand for each project or post. They use their own copy of the font, so they come out the same on any computer |
 | A blurred copy of each photo, 24 px wide, is inside the page (`TintedPhoto.svelte`), and home photos load one by one | The photo seems to be there from the start, and the next one is ready sooner |
+| `/` is a loading screen: the logo is uncovered while the home page is fetched, then the camera flies through the gap between the I and the B into the site (`src/lib/loading.ts`, `LoadingScreen.svelte`) | Chosen from fourteen drafts. Before, visitors saw a white page with bare links. It plays only when arriving at `/`, takes under a second, and is skipped for people who prefer less movement. Without JavaScript the language links are there |
+| Small styles go inside every page (`inlineStyleThreshold` in `vite.config.ts`) | The loading screen appears without waiting for other files |
 
 ## Open
 
