@@ -76,7 +76,11 @@ export const es: Messages = {
 			}
 		]
 	},
-	footer: { label: 'Más páginas', soon: 'Próximamente' },
+	footer: {
+		label: 'Más páginas',
+		soon: 'Próximamente',
+		note: 'Esta página está (bastante obviamente) vibecodeada.'
+	},
 	error: {
 		notFound: 'Todavía no hemos construido esta página.',
 		notFoundText: 'O la dirección tiene una errata.',

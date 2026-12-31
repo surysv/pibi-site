@@ -10,7 +10,10 @@
 </script>
 
 <footer>
-	<span>© {new Date().getFullYear()} PIBI</span>
+	<div>
+		<span>© {new Date().getFullYear()} PIBI</span>
+		<small>{t.footer.note}</small>
+	</div>
 	<nav aria-label={t.footer.label}>
 		<a
 			href={about}
@@ -37,6 +40,16 @@
 		background: var(--bar);
 		color: var(--bar-text);
 		font-weight: 700;
+	}
+	div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--space-m);
+	}
+	small {
+		font-size: 0.875rem;
+		font-weight: 400;
 	}
 	nav {
 		display: flex;

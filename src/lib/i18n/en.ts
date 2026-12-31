@@ -72,7 +72,11 @@ export const en = {
 			}
 		] as Question[]
 	},
-	footer: { label: 'More pages', soon: 'Coming soon' },
+	footer: {
+		label: 'More pages',
+		soon: 'Coming soon',
+		note: 'This page was (kinda obviously) vibecoded.'
+	},
 	error: {
 		notFound: 'We have not built this page yet.',
 		notFoundText: 'Or the address has a typo.',

@@ -21,6 +21,7 @@
 | Top bar is solid logo blue (`--bar` in `src/app.css`) | Provisional; the user expects to change it |
 | Hovered and current menu items are selected letter by letter, with a cursor (`SelectText.svelte`) | Carries the logo's idea. Chosen from six drafts, for now. The strip is only as tall as the text: filling the whole bar hid the effect, because the original and the negative must be visible together |
 | Bottom bar matches the top bar and links to About, Contact and GitHub | Contact is one of the questions of the About page |
+| The bottom bar of every page says that the site was vibecoded | The user's choice; honest, and a small joke |
 | Home page opens with a slideshow of chosen projects and posts (`Highlights.svelte`), and scrolls like any other page | Replaces the large phrase whose selection grew into the white page: showing the work is more useful |
 | What the slideshow shows is a list in `src/content/home.ts`; texts and photos come from each project or post | Easy to change, and nothing is written twice |
 | No mission, vision or text about us on the home page for now | The user's choice; simpler. Ideas for later are in the [roadmap](roadmap.md) |
