@@ -10,7 +10,10 @@ export function inline<A extends unknown[]>(script: (...args: A) => void, ...arg
 	return `<script>(${script})(...${values})</` + 'script>';
 }
 
-/** Set by `/` for the home page: "you come from the loading screen". */
+/**
+ * Set by `/` for the home page: "you come from the loading screen". Its value is the logo itself,
+ * because loading the file again would leave the screen empty for a moment.
+ */
 export const introKey = 'intro';
 
 /**
@@ -47,6 +50,15 @@ export function openSite(
 
 	const logo = document.currentScript!.previousElementSibling!.querySelector('img')!;
 	logo.style.clipPath = 'inset(100% 0 0 0)';
+	let copy = logo.src;
+	fetch(logo.src)
+		.then((response) => response.blob())
+		.then((blob) => {
+			const reader = new FileReader();
+			reader.onload = () => (copy = reader.result as string);
+			reader.readAsDataURL(blob);
+		})
+		.catch(() => {});
 	const reveal = async () => {
 		await logo.decode().catch(() => {});
 		await logo.animate({ clipPath: ['inset(100% 0 0 0)', 'inset(0)'] }, {
@@ -58,7 +70,7 @@ export function openSite(
 	// A slow or paused animation must never keep anyone out.
 	Promise.race([reveal(), new Promise((done) => setTimeout(done, 1200))]).then(() => {
 		try {
-			sessionStorage.setItem(introKey, '1');
+			sessionStorage.setItem(introKey, copy);
 		} catch {
 			// The home page opens without the flight.
 		}
@@ -69,9 +81,11 @@ export function openSite(
 /** Home page, in the head: shows the loading screen again, only for visitors who come from it. */
 export function continueIntro(introKey: string) {
 	try {
-		if (!sessionStorage.getItem(introKey)) return;
+		const logo = sessionStorage.getItem(introKey);
+		if (!logo) return;
 		sessionStorage.removeItem(introKey);
 		document.documentElement.classList.add('intro');
+		document.documentElement.dataset.logo = logo;
 	} catch {
 		// Storage can be blocked; the page opens normally.
 	}
@@ -84,8 +98,9 @@ export function flyThrough() {
 	const screen = document.currentScript!.previousElementSibling as HTMLElement;
 	const box = screen.firstElementChild as HTMLElement;
 	const logo = box.querySelector('img')!;
-	// Other visitors never download the logo here.
-	logo.src = logo.dataset.src!;
+	// Only set here, so that other visitors never download the logo.
+	logo.src = root.dataset.logo!;
+	delete root.dataset.logo;
 
 	const fly = async () => {
 		await Promise.race([logo.decode(), new Promise((done) => setTimeout(done, 500))]);
@@ -101,6 +116,8 @@ export function flyThrough() {
 			return `translate(${0.25 * centred}%, ${-1.8 * centred}%) scale(${size ** (t ** 1.8)})`;
 		});
 		box.querySelector('.plug')!.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' });
+		// The letters are black: if they filled the window, it would look like a dark flash.
+		box.animate({ opacity: [1, 1, 0, 0], offset: [0, 0.5, 0.8, 1] }, { duration: 550, fill: 'forwards' });
 		await box.animate({ transform: steps }, { duration: 550, fill: 'forwards' }).finished;
 	};
 	fly()

@@ -30,7 +30,7 @@
 				<path fill-rule="evenodd" d="M-3000-3000H4000V4000H-3000Z{gap}" />
 				<path class="plug" d={gap} />
 			</svg>
-			<img data-src={logo} alt="" width="989" height="639" decoding="sync" />
+			<img alt="" width="989" height="639" decoding="sync" />
 		{:else}
 			<img src={logo} alt="PIBI" width="989" height="639" decoding="sync" />
 		{/if}
